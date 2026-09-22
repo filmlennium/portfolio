@@ -122,7 +122,7 @@ export const experiencesData: Experience[] = [
   },
   {
     id: 6,
-    title: "Analytic and App Development Intern",
+    title: "Analytics and App Development Intern",
     company:
       "Chang Junior Internship Program, Thai Beverage Plc — Assigned to F&N Dairies Thailand Limited",
     location: "Bangkok, Thailand",
@@ -193,5 +193,5 @@ export const EXPERIENCE_TYPES: ExperienceType[] = [
 
 // Export all unique technologies from experiences
 export const ALL_TECHNOLOGIES = Array.from(
-  new Set(experiencesData.flatMap((exp) => exp.technologies))
+  new Set(experiencesData.flatMap((exp) => exp.technologies)),
 ).sort();
