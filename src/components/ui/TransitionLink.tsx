@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import html2canvas from "html2canvas";
 import { useTransitionContext } from "../../context/TransitionContext";
 
@@ -11,25 +11,46 @@ interface TransitionLinkProps extends React.ComponentProps<typeof Link> {
   children: React.ReactNode;
 }
 
-export default function TransitionLink({ href, children, ...props }: TransitionLinkProps) {
+export default function TransitionLink({
+  href,
+  children,
+  onClick,
+  ...props
+}: TransitionLinkProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const { startCapture, startTransition, cancelTransition, isTransitioning, isCapturing } = useTransitionContext();
 
   const handleClick = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Allow standard browser behavior for modified clicks (new tab, etc.)
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      onClick?.(e);
+      return;
+    }
+
     e.preventDefault();
 
     // Prevent double clicks or parallel screen captures while transitioning/capturing
     if (isTransitioning || isCapturing) return;
 
+    // Skip shatter if already on the target route
+    if (pathname === href) {
+      onClick?.(e);
+      return;
+    }
+
     try {
-      // Instantly start capture feedback (loading bar triggers)
+      // Instantly start capture feedback and yield frames so the loading bar paints before html2canvas blocks
       startCapture();
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      });
 
       const currentScrollX = window.scrollX;
       const currentScrollY = window.scrollY;
 
       const canvas = await html2canvas(document.body, {
-        scale: window.devicePixelRatio > 1.5 ? 1.5 : window.devicePixelRatio, // Cap scale to prevent huge canvas on retina
+        scale: window.devicePixelRatio > 1.5 ? 1.5 : window.devicePixelRatio,
         useCORS: true,
         backgroundColor: "#ffffff",
         scrollX: 0,
@@ -38,28 +59,31 @@ export default function TransitionLink({ href, children, ...props }: TransitionL
         height: window.innerHeight,
         windowWidth: window.innerWidth,
         windowHeight: window.innerHeight,
-        logging: false, // Turn off logging for better performance
+        logging: false,
+        onclone: (clonedDoc) => {
+          // Freeze CSS animations/transitions so fade-in elements do not reset to opacity: 0
+          const style = clonedDoc.createElement("style");
+          style.textContent =
+            "*, *::before, *::after { animation: none !important; transition: none !important; }";
+          clonedDoc.head.appendChild(style);
+        },
       });
 
       // Restore scroll position in case html2canvas forced a scroll jump
       window.scrollTo(currentScrollX, currentScrollY);
-      
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.75); // Slightly reduce quality to speed up encoding/memory
-      
-      // Start the shatter animation
+
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+
+      // Run caller onClick (e.g. closing mobile drawer) only after capture so the drawer state is clean
+      onClick?.(e);
+
+      // Start the shatter animation and navigate immediately behind the opaque cracking overlay
       startTransition(dataUrl);
-
-      // Navigate to the new page slightly after the cracking starts,
-      // so when the shards fall, the new page is already there
-      setTimeout(() => {
-        router.push(href);
-      }, 300);
-
+      router.push(href);
     } catch (error) {
       console.error("Failed to capture screen for transition", error);
-      // Cleanly cancel transition states and unlock buttons
+      onClick?.(e);
       cancelTransition();
-      // Fallback to normal navigation
       router.push(href);
     }
   };
