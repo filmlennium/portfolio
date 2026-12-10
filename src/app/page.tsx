@@ -66,18 +66,6 @@ export default function Home() {
         <div className="absolute bottom-40 right-1/4 w-1.5 h-1.5 bg-purple-400 rounded-full animate-ping delay-2000"></div>
       </div>
 
-      {/* Single large zero with diagonal line background */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-15">
-        <div className="relative">
-          {/* The zero character */}
-          <span className="text-[30rem] font-bold text-gray-400 select-none">
-            0
-          </span>
-          {/* Diagonal line cutting through the zero and extending beyond */}
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -rotate-45 w-96 h-4 bg-gray-500"></div>
-        </div>
-      </div>
-
       {/* Main content */}
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center p-8">
         <div className="max-w-4xl mx-auto text-center">
