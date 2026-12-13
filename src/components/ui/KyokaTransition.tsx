@@ -1,175 +1,199 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import React from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useTransitionContext } from "../../context/TransitionContext";
 
-const SHARDS = [
-  "polygon(0% 0%, 30% 0%, 45% 40%, 0% 20%)",
-  "polygon(30% 0%, 75% 0%, 45% 40%)",
-  "polygon(75% 0%, 100% 0%, 100% 20%, 45% 40%)",
-  "polygon(100% 20%, 100% 80%, 45% 40%)",
-  "polygon(100% 80%, 100% 100%, 60% 100%, 45% 40%)",
-  "polygon(60% 100%, 15% 100%, 45% 40%)",
-  "polygon(15% 100%, 0% 100%, 0% 70%, 45% 40%)",
-  "polygon(0% 70%, 0% 20%, 45% 40%)",
+/**
+ * Refined Kyōka Suigetsu Shatter — GPU-composited architectural glass fracture.
+ * Zero html2canvas lag: an obsidian veil fractures along crisp hairline seams
+ * from an asymmetric focal point, then breaks apart with restrained, weighted
+ * motion to unveil the incoming page.
+ */
+
+interface ShardConfig {
+  clipPath: string;
+  x: number;
+  y: number;
+  rotate: number;
+  delay: number;
+  shade: string;
+}
+
+const SHARDS: ShardConfig[] = [
+  {
+    clipPath: "polygon(0% 0%, 34% 0%, 56% 44%, 0% 24%)",
+    x: -38,
+    y: 52,
+    rotate: -4.5,
+    delay: 0.0,
+    shade: "#0A0A0A",
+  },
+  {
+    clipPath: "polygon(34% 0%, 78% 0%, 56% 44%)",
+    x: -6,
+    y: 38,
+    rotate: 3.2,
+    delay: 0.02,
+    shade: "#111113",
+  },
+  {
+    clipPath: "polygon(78% 0%, 100% 0%, 100% 32%, 56% 44%)",
+    x: 42,
+    y: 48,
+    rotate: 5.0,
+    delay: 0.01,
+    shade: "#0C0C0E",
+  },
+  {
+    clipPath: "polygon(100% 32%, 100% 76%, 56% 44%)",
+    x: 54,
+    y: 84,
+    rotate: 3.8,
+    delay: 0.03,
+    shade: "#131316",
+  },
+  {
+    clipPath: "polygon(100% 76%, 100% 100%, 64% 100%, 56% 44%)",
+    x: 32,
+    y: 120,
+    rotate: 5.5,
+    delay: 0.02,
+    shade: "#0A0A0A",
+  },
+  {
+    clipPath: "polygon(64% 100%, 18% 100%, 56% 44%)",
+    x: -14,
+    y: 136,
+    rotate: -3.2,
+    delay: 0.04,
+    shade: "#101012",
+  },
+  {
+    clipPath: "polygon(18% 100%, 0% 100%, 0% 66%, 56% 44%)",
+    x: -44,
+    y: 114,
+    rotate: -5.5,
+    delay: 0.01,
+    shade: "#0D0D10",
+  },
+  {
+    clipPath: "polygon(0% 66%, 0% 24%, 56% 44%)",
+    x: -52,
+    y: 78,
+    rotate: -4.2,
+    delay: 0.03,
+    shade: "#121215",
+  },
 ];
 
-const SHARD_BACKGROUND_STYLE: React.CSSProperties = {
-  backgroundRepeat: "no-repeat",
-  backgroundSize: "100% calc(100% + 64px)",
-  backgroundPosition: "0 -64px",
-};
+const FRACTURE_LINES = [
+  { x2: "0%", y2: "24%" },
+  { x2: "34%", y2: "0%" },
+  { x2: "78%", y2: "0%" },
+  { x2: "100%", y2: "32%" },
+  { x2: "100%", y2: "76%" },
+  { x2: "64%", y2: "100%" },
+  { x2: "18%", y2: "100%" },
+  { x2: "0%", y2: "66%" },
+];
 
 export default function KyokaTransition() {
-  const { isTransitioning, isCapturing, screenshotUrl, endTransition } = useTransitionContext();
-  const [phase, setPhase] = useState<"idle" | "cracking" | "shattering">("idle");
-
-  // Memoize per-transition shard physics so re-renders never shift targets mid-flight
-  const shardConfigs = useMemo(() => {
-    if (!screenshotUrl) return [];
-    return SHARDS.map((clipPath) => ({
-      clipPath,
-      x: (Math.random() - 0.5) * 400,
-      y: Math.random() * 500 + 300,
-      rotate: (Math.random() - 0.5) * 60,
-      delay: Math.random() * 0.1,
-      // Keep brightness <= 1 so light backgrounds never clip to solid #fff wedges
-      brightness: 0.94 + Math.random() * 0.06,
-    }));
-  }, [screenshotUrl]);
-
-  useEffect(() => {
-    let crackTimer: NodeJS.Timeout | null = null;
-    let shatterTimer: NodeJS.Timeout | null = null;
-
-    if (isTransitioning && screenshotUrl) {
-      setPhase("cracking");
-
-      // Wait a tiny bit for the crack effect, then shatter
-      crackTimer = setTimeout(() => {
-        setPhase("shattering");
-
-        // End transition after shards fall (1.2s animation + buffer)
-        shatterTimer = setTimeout(() => {
-          endTransition();
-        }, 1500);
-      }, 300); // 300ms of cracking
-    } else {
-      setPhase("idle");
-    }
-
-    return () => {
-      if (crackTimer) clearTimeout(crackTimer);
-      if (shatterTimer) clearTimeout(shatterTimer);
-    };
-  }, [isTransitioning, screenshotUrl, endTransition]);
-
-  // Render nothing if we are completely idle
-  if (!isTransitioning && !isCapturing) return null;
+  const { phase } = useTransitionContext();
 
   return (
-    <>
-      {/* 1. Dynamic neon-purple progress bar at top of viewport while capturing */}
-      {isCapturing && (
+    <AnimatePresence>
+      {phase !== "idle" && (
         <div
-          data-html2canvas-ignore="true"
-          className="fixed top-0 left-0 right-0 h-[3px] bg-purple-950 z-[99999] overflow-hidden pointer-events-none"
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
         >
-          <div className="h-full bg-gradient-to-r from-purple-500 via-purple-300 to-purple-600 animate-loading-bar" style={{ width: "100%" }} />
-          <style jsx>{`
-            @keyframes loading-bar {
-              0% { transform: translateX(-100%); }
-              50% { transform: translateX(-10%); }
-              100% { transform: translateX(100%); }
-            }
-            .animate-loading-bar {
-              animation: loading-bar 1.2s infinite linear;
-            }
-          `}</style>
-        </div>
-      )}
+          {/* Geometric obsidian shards — seamless veil during fracture, then separate cleanly */}
+          {SHARDS.map((shard, index) => (
+            <motion.div
+              key={`kyoka-shard-${index}`}
+              initial={{ opacity: 0, x: 0, y: 0, rotate: 0, scale: 1 }}
+              animate={
+                phase === "fracturing"
+                  ? { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }
+                  : {
+                      opacity: 0,
+                      x: shard.x,
+                      y: shard.y,
+                      rotate: shard.rotate,
+                      scale: 0.96,
+                    }
+              }
+              transition={
+                phase === "fracturing"
+                  ? { duration: 0.16, ease: [0.22, 1, 0.36, 1] }
+                  : {
+                      duration: 0.44,
+                      delay: shard.delay,
+                      ease: [0.22, 1, 0.36, 1],
+                    }
+              }
+              className="absolute inset-0 will-change-transform"
+              style={{
+                clipPath: shard.clipPath,
+                backgroundColor: shard.shade,
+              }}
+            />
+          ))}
 
-      {/* Confine crack/shatter overlay below the fixed h-16 navbar so the navbar stays steady and never duplicates or disappears */}
-      {isTransitioning && screenshotUrl && (
-        <div className="pointer-events-none fixed top-16 left-0 right-0 bottom-0 z-[9999] overflow-hidden">
-          {/* 2. Shards falling/shattering phase */}
-          {phase === "shattering" ? (
-            <>
-              {shardConfigs.map((shard, index) => (
-                <motion.div
-                  key={`shard-${index}`}
-                  initial={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
-                  animate={{
-                    opacity: 0,
-                    x: shard.x,
-                    y: shard.y,
-                    rotate: shard.rotate,
-                  }}
+          {/* Razor-thin fracture seams — draw instantaneously from focal point, fade as shards part */}
+          <motion.svg
+            className="absolute inset-0 h-full w-full"
+            preserveAspectRatio="none"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: phase === "fracturing" ? 1 : 0 }}
+            transition={{
+              duration: phase === "fracturing" ? 0.12 : 0.18,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            {/* Subtle Aizen Violet seam edge */}
+            <g stroke="#5B21B6" strokeWidth="2" strokeOpacity="0.65">
+              {FRACTURE_LINES.map((line, i) => (
+                <motion.line
+                  key={`violet-${i}`}
+                  x1="56%"
+                  y1="44%"
+                  x2={line.x2}
+                  y2={line.y2}
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
                   transition={{
-                    duration: 1.2,
-                    ease: [0.32, 0, 0.67, 0], // easeInCubic-ish for gravity fall
-                    delay: shard.delay,
-                  }}
-                  className="absolute inset-0"
-                  style={{
-                    ...SHARD_BACKGROUND_STYLE,
-                    backgroundImage: `url(${screenshotUrl})`,
-                    clipPath: shard.clipPath,
-                    filter: `brightness(${shard.brightness}) drop-shadow(0px 12px 24px rgba(124, 58, 237, 0.35))`,
+                    duration: 0.2,
+                    delay: 0.05 + i * 0.008,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                 />
               ))}
-            </>
-          ) : (
-            /* 3. Cracking overlay phase (renders immediately before shattering so there is no blank frame) */
-            <div
-              className="absolute inset-0"
-              style={{
-                ...SHARD_BACKGROUND_STYLE,
-                backgroundImage: `url(${screenshotUrl})`,
-              }}
-            >
-              {/* Glowing purple and white crack lines overlay using SVG */}
-              <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
-                {/* Outer neon purple glow */}
-                <g stroke="#7c3aed" strokeWidth="3" opacity="0.4" style={{ filter: "blur(2px)" }}>
-                  <line x1="45%" y1="40%" x2="0%" y2="20%" />
-                  <line x1="45%" y1="40%" x2="30%" y2="0%" />
-                  <line x1="45%" y1="40%" x2="75%" y2="0%" />
-                  <line x1="45%" y1="40%" x2="100%" y2="20%" />
-                  <line x1="45%" y1="40%" x2="100%" y2="80%" />
-                  <line x1="45%" y1="40%" x2="60%" y2="100%" />
-                  <line x1="45%" y1="40%" x2="15%" y2="100%" />
-                  <line x1="45%" y1="40%" x2="0%" y2="70%" />
-                </g>
-                {/* Inner bright lavender core */}
-                <g stroke="#c084fc" strokeWidth="1.5" opacity="0.95">
-                  <line x1="45%" y1="40%" x2="0%" y2="20%" />
-                  <line x1="45%" y1="40%" x2="30%" y2="0%" />
-                  <line x1="45%" y1="40%" x2="75%" y2="0%" />
-                  <line x1="45%" y1="40%" x2="100%" y2="20%" />
-                  <line x1="45%" y1="40%" x2="100%" y2="80%" />
-                  <line x1="45%" y1="40%" x2="60%" y2="100%" />
-                  <line x1="45%" y1="40%" x2="15%" y2="100%" />
-                  <line x1="45%" y1="40%" x2="0%" y2="70%" />
-                </g>
-                {/* Bright white specular center line */}
-                <g stroke="#ffffff" strokeWidth="0.75" opacity="0.9">
-                  <line x1="45%" y1="40%" x2="0%" y2="20%" />
-                  <line x1="45%" y1="40%" x2="30%" y2="0%" />
-                  <line x1="45%" y1="40%" x2="75%" y2="0%" />
-                  <line x1="45%" y1="40%" x2="100%" y2="20%" />
-                  <line x1="45%" y1="40%" x2="100%" y2="80%" />
-                  <line x1="45%" y1="40%" x2="60%" y2="100%" />
-                  <line x1="45%" y1="40%" x2="15%" y2="100%" />
-                  <line x1="45%" y1="40%" x2="0%" y2="70%" />
-                </g>
-              </svg>
-            </div>
-          )}
+            </g>
+
+            {/* Crisp white hairline specular crack */}
+            <g stroke="#FAFAFA" strokeWidth="0.9" strokeOpacity="0.9">
+              {FRACTURE_LINES.map((line, i) => (
+                <motion.line
+                  key={`white-${i}`}
+                  x1="56%"
+                  y1="44%"
+                  x2={line.x2}
+                  y2={line.y2}
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{
+                    duration: 0.19,
+                    delay: 0.05 + i * 0.008,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                />
+              ))}
+            </g>
+          </motion.svg>
         </div>
       )}
-    </>
+    </AnimatePresence>
   );
 }

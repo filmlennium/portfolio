@@ -3,128 +3,105 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Base styles */
-body {
-  background: #E5E5E5;
+:root {
+  --paper: 250 250 250;
+  --paper-subtle: 243 243 241;
+  --surface: 255 255 255;
+  --ink: 10 10 10;
+  --ink-secondary: 63 63 70;
+  --ink-muted: 82 82 91;
+  --rule: 228 228 231;
+  --accent: 91 33 182;
+  --accent-hover: 76 29 149;
+  --accent-soft: 237 233 254;
+}
+
+@layer base {
+  html {
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
+    min-height: 100vh;
+    overflow-x: hidden;
+    caret-color: rgb(var(--accent));
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent));
+    color: #FAFAFA;
+  }
+
+  ::-moz-selection {
+    background-color: rgb(var(--accent));
+    color: #FAFAFA;
+  }
+
+  a,
+  button {
+    text-underline-offset: 4px;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--paper));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D4D4D8;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--ink));
+  }
+}
+
+/* Vertical Japanese typographic stamp */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Editorial underline hover */
+.editorial-link {
   position: relative;
-  min-height: 100vh;
-  overflow-x: hidden;
+  display: inline-flex;
+  align-items: center;
 }
 
-/* Diagonal background effect */
-.diagonal-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  z-index: -1;
-  overflow: hidden;
-}
-
-.diagonal-slice {
+.editorial-link::after {
+  content: "";
   position: absolute;
-  width: 200%;
-  height: 100%;
-  background: #E5E5E5;
-  transform: rotate(-30deg) translateX(-50%) translateY(-25%);
-  z-index: -1;
-}
-
-.diagonal-slice:nth-child(2) {
-  background: #F5F5F5;
-  transform: rotate(-30deg) translateX(0%) translateY(25%);
-}
-
-/* Typography */
-.heading-large {
-  @apply text-3xl md:text-4xl font-bold tracking-tight mb-8;
-}
-
-.heading-medium {
-  @apply text-2xl font-bold mb-6;
-}
-
-/* Navigation */
-.nav-link {
-  @apply px-4 py-2 text-gray-800 hover:text-black transition-colors duration-200;
-}
-
-/* Navigation hover effect */
-.nav-item-hover {
-  position: relative;
-  overflow: hidden;
-}
-
-.nav-item-hover::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
   left: 0;
+  bottom: -2px;
   width: 100%;
-  height: 2px;
+  height: 1px;
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nav-item-hover:hover::after {
+.editorial-link:hover::after {
   transform: scaleX(1);
   transform-origin: left;
-}
-
-/* Buttons */
-.btn-primary {
-  @apply bg-black text-white px-6 py-2 hover:bg-gray-800 transition-colors;
-}
-
-.btn-secondary {
-  @apply border border-black px-6 py-2 hover:bg-black hover:text-white transition-colors;
-}
-
-/* Cards and Content */
-.content-card {
-  @apply bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-200;
-}
-
-/* Tables */
-.info-table {
-  @apply w-full border-collapse;
-}
-
-.info-table th,
-.info-table td {
-  @apply border-b border-gray-200 py-4 px-4 text-left;
-}
-
-.info-table th {
-  @apply font-medium text-gray-600;
-}
-
-/* Lists */
-.clean-list {
-  @apply space-y-4 list-none;
-}
-
-.clean-list li {
-  @apply border-b border-gray-200 pb-4 last:border-0;
-}
-
-/* Animations */
-@keyframes slideIn {
-  0% {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.animate-slideIn {
-  animation: slideIn 0.6s ease forwards;
 }
 
 @keyframes fadeIn {
@@ -137,5 +114,11 @@ body {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.2s ease-out forwards;
+  animation: fadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

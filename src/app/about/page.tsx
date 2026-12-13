@@ -1,13 +1,25 @@
 // src/app/about/page.tsx
-import {
-  GraduationCapIcon,
-} from "../../components/ui/Icons";
+"use client";
 
-export default function About() {
-  const skills = {
-    frontend: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"],
-    backend: ["Node.js", "Python", "SQL", "MongoDB"],
-    aiTools: [
+import { ArrowUpRight } from "lucide-react";
+import {
+  RevealText,
+  HairlineRule,
+  FadeIn,
+} from "../../components/ui/EditorialMotion";
+
+const SKILLS = [
+  {
+    group: "Frontend",
+    items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    group: "Backend",
+    items: ["Node.js", "Python", "SQL", "MongoDB"],
+  },
+  {
+    group: "AI & Agentic Tools",
+    items: [
       "Codex",
       "Claude Code",
       "Antigravity",
@@ -15,7 +27,10 @@ export default function About() {
       "PyTorch",
       "TensorFlow",
     ],
-    tools: [
+  },
+  {
+    group: "Tools & Platforms",
+    items: [
       "Git",
       "VS Code",
       "Microsoft Azure",
@@ -23,181 +38,148 @@ export default function About() {
       "Mermaid",
       "Microsoft Office 365",
     ],
-  };
+  },
+];
 
-  const education = [
-    {
-      degree: "Bachelor in Computer Engineering",
-      school: "Chulalongkorn University",
-      year: "2021-2025",
-      description: "Core computer science fundamentals and programming with a full scholarship from JSTP",
-    },
-    {
-      degree: "Senior High School",
-      school: "Princess Chulabhorn Science High School Pathum Thani",
-      year: "2018-2021",
-      description: "With a full scholarship",
-    },
-    {
-      degree: "Junior High School",
-      school: "Samsenwittayalai School",
-      year: "2015-2018",
-      description: "Enrichement Science Classroom: ESC",
-    },
-  ];
+const EDUCATION = [
+  {
+    degree: "Bachelor of Engineering in Computer Engineering",
+    school: "Chulalongkorn University",
+    year: "2021 — 2025",
+    description:
+      "Core computer science fundamentals and software engineering with a full scholarship from JSTP.",
+  },
+  {
+    degree: "Senior High School",
+    school: "Princess Chulabhorn Science High School Pathum Thani",
+    year: "2018 — 2021",
+    description: "Full scholarship recipient.",
+  },
+  {
+    degree: "Junior High School",
+    school: "Samsenwittayalai School",
+    year: "2015 — 2018",
+    description: "Enrichment Science Classroom (ESC).",
+  },
+];
 
+export default function About() {
   return (
-    <div className="min-h-screen px-4 py-6 md:px-10 md:py-10">
+    <div className="min-h-screen bg-paper px-5 py-12 md:px-10 md:py-16">
       <div className="mx-auto max-w-6xl">
-        <header className="relative overflow-hidden rounded-2xl border border-white/60 bg-white/70 p-6 shadow-sm backdrop-blur md:p-10">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(109,40,217,0.10),transparent_55%)]" />
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-violet-700 via-fuchsia-700 to-amber-500 opacity-80" />
-          <div className="pointer-events-none absolute -left-24 top-10 h-px w-[140%] -rotate-6 bg-gradient-to-r from-transparent via-violet-900/15 to-transparent" />
-
-          <div className="relative">
-            <p className="text-xs font-semibold tracking-[0.25em] text-violet-900/70">
-              PROFILE
-            </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-gray-950 md:text-5xl">
+        {/* Editorial Page Header */}
+        <header className="pb-10 md:pb-14">
+          <RevealText>
+            <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-ink md:text-6xl">
               About
             </h1>
-            <div className="mt-4 max-w-3xl space-y-4">
-              <p className="text-sm leading-relaxed text-gray-600 md:text-base">
+          </RevealText>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12">
+            <div className="space-y-4 md:col-span-8">
+              <p className="text-lg leading-relaxed text-ink md:text-xl">
                 A dynamic computer engineer with a passion for solving business
-                challenges—aiming to bridge technical depth and real-world impact.
+                challenges—aiming to bridge technical depth and real-world
+                impact.
               </p>
-              <p className="text-sm leading-relaxed text-gray-700 md:text-base">
+              <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary md:text-base">
                 Looking for a business analyst role to leverage technical
                 ability and innovative problem-solving skills to drive business
                 success and deliver impactful results.
               </p>
             </div>
+
+            <div className="flex flex-col justify-end md:col-span-4 md:items-end">
+              <a
+                href="/Waranthorn-Chansawang-resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-ink bg-ink px-5 py-3 text-xs font-semibold tracking-[0.1em] text-paper uppercase transition-colors duration-200 hover:border-accent hover:bg-accent"
+              >
+                <span>Download Resume</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </header>
 
-        <div className="mt-8 space-y-6">
+        <HairlineRule />
 
-          <section className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:shadow-md md:p-8">
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gray-50/70 via-transparent to-white opacity-0 transition group-hover:opacity-100" />
-            <div className="pointer-events-none absolute left-0 top-0 h-full w-[3px] bg-[linear-gradient(to_bottom,rgba(76,29,149,0.95),rgba(167,139,250,0.85),rgba(245,158,11,0.75))] opacity-80" />
-
-            <div className="relative">
-              <h2 className="text-sm font-semibold tracking-[0.22em] text-gray-900">
-                EDUCATION
+        {/* Education Section */}
+        <section className="py-12 md:py-16">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+            <div className="md:col-span-3">
+              <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+                Education
               </h2>
-              <div className="mt-6 space-y-6">
-                {education.map((edu, index) => (
-                  <div key={index} className="flex items-start gap-4">
-                    <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-violet-900 shadow-sm">
-                      <GraduationCapIcon className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h3 className="text-base font-semibold text-gray-950 md:text-lg">
-                          {edu.degree}
-                        </h3>
-                        <span className="text-xs font-medium tracking-wide text-gray-500">
-                          {edu.year}
-                        </span>
-                      </div>
-                      <div className="mt-1 text-sm text-gray-700 md:text-base">
-                        {edu.school}
-                      </div>
-                      <div className="mt-1 text-sm text-gray-600">
-                        {edu.description}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
-          </section>
 
-          <section className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:shadow-md md:p-8">
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gray-50/70 via-transparent to-white opacity-0 transition group-hover:opacity-100" />
-            <div className="pointer-events-none absolute left-0 top-0 h-full w-[3px] bg-[linear-gradient(to_bottom,rgba(76,29,149,0.95),rgba(167,139,250,0.85),rgba(245,158,11,0.75))] opacity-80" />
-
-            <div className="relative">
-              <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <h2 className="text-sm font-semibold tracking-[0.22em] text-gray-900">
-                    SKILLS
-                  </h2>
-                  <p className="mt-2 text-sm text-gray-600 md:text-base">
-                    Combining technical expertise and creative problem-solving
-                    for outstanding results.
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                <div>
-                  <h3 className="text-sm font-semibold tracking-wide text-gray-900">
-                    FRONTEND
-                  </h3>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {skills.frontend.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 md:text-sm"
-                      >
-                        {skill}
-                      </span>
-                    ))}
+            <div className="divide-y divide-rule md:col-span-9">
+              {EDUCATION.map((edu, index) => (
+                <FadeIn
+                  key={edu.school}
+                  delay={index * 0.06}
+                  className="grid grid-cols-1 gap-2 py-6 first:pt-0 last:pb-0 sm:grid-cols-12 sm:gap-6"
+                >
+                  <div className="font-mono text-xs tabular-nums text-ink-muted sm:col-span-3 sm:pt-1">
+                    {edu.year}
                   </div>
-                </div>
-
-                <div>
-                  <h3 className="text-sm font-semibold tracking-wide text-gray-900">
-                    BACKEND
-                  </h3>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {skills.backend.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 md:text-sm"
-                      >
-                        {skill}
-                      </span>
-                    ))}
+                  <div className="sm:col-span-9">
+                    <h3 className="font-display text-base font-semibold tracking-tight text-ink md:text-lg">
+                      {edu.degree}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-ink-secondary">
+                      {edu.school}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      {edu.description}
+                    </p>
                   </div>
-                </div>
-
-                <div>
-                  <h3 className="text-sm font-semibold tracking-wide text-gray-900">
-                    AI & AGENTIC TOOLS
-                  </h3>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {skills.aiTools.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 md:text-sm"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="text-sm font-semibold tracking-wide text-gray-900">
-                    TOOLS & PLATFORMS
-                  </h3>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {skills.tools.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 md:text-sm"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+                </FadeIn>
+              ))}
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
+
+        <HairlineRule />
+
+        {/* Skills Section */}
+        <section className="py-12 md:py-16">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+            <div className="md:col-span-3">
+              <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+                Skills
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                Combining technical expertise and structured problem-solving.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:col-span-9">
+              {SKILLS.map((category, idx) => (
+                <FadeIn
+                  key={category.group}
+                  delay={idx * 0.05}
+                  className="border border-rule bg-surface p-6"
+                >
+                  <h3 className="font-display text-sm font-bold tracking-[0.06em] text-ink uppercase">
+                    {category.group}
+                  </h3>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {category.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="border border-rule bg-paper px-2.5 py-1 font-mono text-xs text-ink-secondary transition-colors duration-200 hover:border-ink hover:text-ink"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

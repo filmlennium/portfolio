@@ -2,49 +2,26 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { experiencesData } from "../../data/experiences";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { experiencesData } from "../../data/experiences";
+import { sortExperiences } from "../../utils/experienceHelpers";
 import {
-  getTypeStyle,
-  sortExperiences,
-} from "../../utils/experienceHelpers";
-import {
-  BriefcaseIcon,
-  ClockIcon,
-  FileTextIcon,
-  GraduationCapIcon,
-  HandshakeIcon,
-} from "../../components/ui/Icons";
-import type { ExperienceType } from "../../types/experience";
-
-const getTypeIcon = (type: ExperienceType) => {
-  const cls = "h-4 w-4";
-  switch (type) {
-    case "full-time":
-      return <BriefcaseIcon className={cls} />;
-    case "part-time":
-      return <ClockIcon className={cls} />;
-    case "internship":
-      return <GraduationCapIcon className={cls} />;
-    case "volunteer":
-      return <HandshakeIcon className={cls} />;
-    case "contract":
-      return <FileTextIcon className={cls} />;
-  }
-};
+  RevealText,
+  HairlineRule,
+  FadeIn,
+} from "../../components/ui/EditorialMotion";
 
 export default function Experience() {
   const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
 
   const toggleExpand = (id: number) => {
     setExpandedItems((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(id)) {
-        newSet.delete(id);
-      } else {
-        newSet.add(id);
-      }
-      return newSet;
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
     });
   };
 
@@ -53,213 +30,222 @@ export default function Experience() {
   }, []);
 
   return (
-    <div className="min-h-screen px-4 py-6 md:px-8 md:py-10">
-      <div className="mx-auto max-w-5xl">
-        <header className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-900 to-purple-900 p-6 shadow-xl md:p-10">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,58,237,0.4),transparent_50%)]" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(245,158,11,0.2),transparent_50%)]" />
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-fuchsia-500 to-amber-500" />
-          <div className="pointer-events-none absolute -left-24 top-10 h-px w-[140%] -rotate-6 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-          <div className="relative">
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="text-xs font-semibold tracking-[0.25em] text-violet-200">
-                  ARCHIVE
-                </p>
-                <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white md:text-5xl">
-                  Experience
-                </h1>
-                <p className="mt-3 max-w-2xl text-sm text-purple-100 md:text-base">
-                  A timeline of roles, projects, and impact.
-                </p>
-              </div>
-            </div>
-          </div>
+    <div className="min-h-screen bg-paper px-5 py-12 md:px-10 md:py-16">
+      <div className="mx-auto max-w-6xl">
+        {/* Editorial Page Header */}
+        <header className="pb-10 md:pb-12">
+          <RevealText>
+            <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-ink md:text-6xl">
+              Experience
+            </h1>
+          </RevealText>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-secondary md:text-base">
+            A chronological record of roles, engineering work, and measurable
+            impact.
+          </p>
         </header>
 
-        <div className="mt-8">
-          <div className="relative">
-            <div className="absolute left-4 top-0 hidden h-full w-px bg-gradient-to-b from-gray-300 via-gray-200 to-transparent md:block" />
+        <HairlineRule />
 
-            <div className="space-y-4 md:space-y-6">
-              {processedExperiences.map((exp) => {
-                const isExpanded = expandedItems.has(exp.id);
+        {/* Editorial Timeline Rows */}
+        <div className="divide-y divide-rule">
+          {processedExperiences.map((exp, idx) => {
+            const isExpanded = expandedItems.has(exp.id);
 
-                return (
-                  <article
-                    key={exp.id}
-                    className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-gray-50/70 via-transparent to-white opacity-0 transition group-hover:opacity-100" />
-                    <div className="pointer-events-none absolute left-0 top-0 h-full w-[3px] bg-[linear-gradient(to_bottom,rgba(76,29,149,0.95),rgba(167,139,250,0.85),rgba(245,158,11,0.75))] opacity-80" />
-
-                    <div className="relative p-4 md:p-6">
-
-
-                      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                        <div className="flex items-start gap-4">
-                          {exp.image ? (
-                            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white md:h-16 md:w-16">
-                              <Image
-                                src={exp.image}
-                                alt={`${exp.company} logo`}
-                                fill
-                                sizes="64px"
-                                className="object-contain p-2"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = "none";
-                                }}
-                              />
-                            </div>
-                          ) : (
-                            <div className="h-14 w-14 shrink-0 rounded-xl border border-gray-200 bg-gray-50 md:h-16 md:w-16" />
-                          )}
-
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <h2 className="text-lg font-semibold leading-tight text-gray-900 md:text-xl">
-                                {exp.title}
-                              </h2>
-                              <span
-                                className={[
-                                  "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium",
-                                  getTypeStyle(exp.type),
-                                ].join(" ")}
-                              >
-                                <span aria-hidden="true">{getTypeIcon(exp.type)}</span>
-                                <span className="capitalize">{exp.type}</span>
-                              </span>
-                            </div>
-
-                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600 md:text-base">
-                              {exp.companyWebsite ? (
-                                <a
-                                  href={exp.companyWebsite}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="font-medium text-gray-800 underline decoration-gray-300 underline-offset-4 transition hover:decoration-gray-500"
-                                >
-                                  {exp.company}
-                                </a>
-                              ) : (
-                                <span className="font-medium text-gray-800">
-                                  {exp.company}
-                                </span>
-                              )}
-                              <span className="text-gray-400">•</span>
-                              <span>{exp.location}</span>
-                            </div>
-                          </div>
+            return (
+              <FadeIn
+                key={exp.id}
+                delay={Math.min(idx * 0.05, 0.25)}
+                className="py-8 md:py-10"
+              >
+                <article className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
+                  {/* Left Column: Period, Type, Logo */}
+                  <div className="flex items-start justify-between gap-4 md:col-span-4 md:flex-col md:justify-start">
+                    <div className="flex items-start gap-4">
+                      {exp.image ? (
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-rule bg-surface md:h-14 md:w-14">
+                          <Image
+                            src={exp.image}
+                            alt={`${exp.company} logo`}
+                            fill
+                            sizes="56px"
+                            className="object-contain p-1.5"
+                            onError={(e) => {
+                              e.currentTarget.style.display = "none";
+                            }}
+                          />
                         </div>
+                      ) : (
+                        <div className="h-12 w-12 shrink-0 border border-rule bg-paper-subtle md:h-14 md:w-14" />
+                      )}
 
-                        <div className="flex items-center justify-between gap-3 md:flex-col md:items-end md:justify-start">
-                          <div className="text-right">
-                            <div className="text-sm font-medium text-gray-900">
-                              {exp.period}
-                            </div>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => toggleExpand(exp.id)}
-                            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-900 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-gray-100 md:hidden"
-                            aria-expanded={isExpanded}
-                          >
-                            <span>{isExpanded ? "Hide" : "Details"}</span>
-                            <svg
-                              className={[
-                                "h-4 w-4 transition-transform duration-200",
-                                isExpanded ? "rotate-180" : "",
-                              ].join(" ")}
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M6 9l6 6 6-6"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          </button>
+                      <div>
+                        <div className="font-mono text-xs font-medium tabular-nums text-ink">
+                          {exp.period}
+                        </div>
+                        <div className="mt-1.5 inline-flex items-center border border-rule bg-surface px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                          {exp.type}
                         </div>
                       </div>
+                    </div>
 
-                      <div
-                        className={[
-                          "mt-4 grid gap-4 transition-all md:mt-5 md:grid",
-                          isExpanded ? "grid" : "hidden md:grid",
-                        ].join(" ")}
-                      >
-                        <ul className="space-y-2 text-sm text-gray-700 md:text-base">
-                          {exp.description.map((item, idx) => (
-                            <li key={idx} className="flex gap-3">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gray-400" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
+                    {/* Mobile Toggle */}
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(exp.id)}
+                      aria-expanded={isExpanded}
+                      className="inline-flex items-center gap-1.5 border border-rule bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink md:hidden"
+                    >
+                      <span>{isExpanded ? "Hide" : "Details"}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
 
-                        <div className="flex flex-wrap gap-2">
+                  {/* Right Column: Role, Company, Bullets, Tech */}
+                  <div className="md:col-span-8">
+                    <h2 className="font-display text-xl font-bold tracking-tight text-ink md:text-2xl">
+                      {exp.title}
+                    </h2>
+
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-ink-secondary">
+                      {exp.companyWebsite ? (
+                        <a
+                          href={exp.companyWebsite}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="editorial-link gap-1 font-medium text-ink hover:text-accent"
+                        >
+                          <span>{exp.company}</span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 text-ink-muted"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ) : (
+                        <span className="font-medium text-ink">
+                          {exp.company}
+                        </span>
+                      )}
+                      <span aria-hidden="true" className="text-rule">
+                        /
+                      </span>
+                      <span className="text-ink-muted">{exp.location}</span>
+                    </div>
+
+                    {/* Desktop Always Visible; Mobile Animated Expand */}
+                    <div className="mt-5 hidden space-y-5 md:block">
+                      <ul className="space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+                        {exp.description.map((item, i) => (
+                          <li key={i} className="flex gap-3">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2.5 h-px w-3 shrink-0 bg-accent"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {exp.technologies.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
                           {exp.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 md:text-sm"
+                              className="border border-rule bg-surface px-2.5 py-1 font-mono text-xs text-ink-secondary"
                             >
                               {tech}
                             </span>
                           ))}
                         </div>
+                      )}
 
-                        {exp.certificateLink && (
-                          <div>
-                            <a
-                              href={exp.certificateLink}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-gray-800 focus:outline-none focus:ring-4 focus:ring-gray-200"
-                            >
-                              <svg
-                                width="18"
-                                height="18"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M7 4h10a2 2 0 0 1 2 2v14l-5-2-5 2-5-2V6a2 2 0 0 1 2-2Z"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinejoin="round"
-                                />
-                                <path
-                                  d="M9 8h6"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                />
-                                <path
-                                  d="M9 12h6"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                />
-                              </svg>
-                              View Certificate
-                            </a>
-                          </div>
-                        )}
-                      </div>
+                      {exp.certificateLink && (
+                        <div>
+                          <a
+                            href={exp.certificateLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 border border-ink bg-surface px-4 py-2 text-xs font-semibold tracking-[0.08em] text-ink uppercase transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-paper"
+                          >
+                            <span>View Certificate</span>
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        </div>
+                      )}
                     </div>
-                  </article>
-                );
-              })}
 
-            </div>
-          </div>
+                    {/* Mobile Expandable Details */}
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{
+                            duration: 0.28,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="overflow-hidden md:hidden"
+                        >
+                          <div className="mt-5 space-y-4">
+                            <ul className="space-y-2 text-sm leading-relaxed text-ink-secondary">
+                              {exp.description.map((item, i) => (
+                                <li key={i} className="flex gap-3">
+                                  <span
+                                    aria-hidden="true"
+                                    className="mt-2.5 h-px w-3 shrink-0 bg-accent"
+                                  />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+
+                            {exp.technologies.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5">
+                                {exp.technologies.map((tech) => (
+                                  <span
+                                    key={tech}
+                                    className="border border-rule bg-surface px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                                  >
+                                    {tech}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+
+                            {exp.certificateLink && (
+                              <div>
+                                <a
+                                  href={exp.certificateLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-2 border border-ink bg-surface px-4 py-2 text-xs font-semibold tracking-[0.08em] text-ink uppercase transition-colors hover:border-accent hover:bg-accent hover:text-paper"
+                                >
+                                  <span>View Certificate</span>
+                                  <ArrowUpRight
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </a>
+                              </div>
+                            )}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </article>
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </div>
