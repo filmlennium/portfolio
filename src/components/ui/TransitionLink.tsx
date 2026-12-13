@@ -61,6 +61,37 @@ export default function TransitionLink({
         windowHeight: window.innerHeight,
         logging: false,
         onclone: (clonedDoc) => {
+          // Strip browser-extension stylesheets that can corrupt Tailwind/layout inside html2canvas's cloned iframe
+          clonedDoc
+            .querySelectorAll(
+              'link[href^="chrome-extension://"], link[href^="moz-extension://"], link[href^="safari-web-extension://"]'
+            )
+            .forEach((node) => node.remove());
+
+          // When Next.js CSS bundles are present, strip unknown extension-injected <style> tags
+          // while preserving styled-jsx and Next.js internal style tags
+          const hasAppStylesheet = Boolean(
+            clonedDoc.querySelector('link[rel="stylesheet"][href*="/_next/static/css/"]')
+          );
+          if (hasAppStylesheet) {
+            clonedDoc.querySelectorAll("style").forEach((styleEl) => {
+              const id = styleEl.getAttribute("id") || "";
+              const isAppStyle =
+                id.startsWith("__jsx-") ||
+                styleEl.hasAttribute("data-next-hide-fouc") ||
+                styleEl.hasAttribute("data-n-href");
+              if (!isAppStyle) {
+                styleEl.remove();
+              }
+            });
+          }
+
+          // Preserve the live root font-size so rem-based Tailwind utilities resolve identically
+          const rootFontSize = window.getComputedStyle(document.documentElement).fontSize;
+          if (rootFontSize) {
+            clonedDoc.documentElement.style.fontSize = rootFontSize;
+          }
+
           // Freeze CSS animations/transitions so fade-in elements do not reset to opacity: 0
           const style = clonedDoc.createElement("style");
           style.textContent =

@@ -45,6 +45,7 @@ export default function Navbar() {
     <>
       <button
         onClick={() => setIsMenuOpen(!isMenuOpen)}
+        data-html2canvas-ignore="true"
         className="fixed top-5 right-4 w-6 h-6 flex flex-col justify-between 
                    md:hidden z-[100] focus:outline-none"
         aria-label="Toggle menu"
@@ -63,7 +64,10 @@ export default function Navbar() {
         />
       </button>
 
-      <nav className="fixed top-0 left-0 right-0 bg-gradient-to-r from-purple-50 via-white to-purple-50 border-b border-purple-200 z-40">
+      <nav
+        data-html2canvas-ignore="true"
+        className="fixed top-0 left-0 right-0 bg-gradient-to-r from-purple-50 via-white to-purple-50 border-b border-purple-200 z-40"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center">
             <TransitionLink
@@ -73,6 +77,8 @@ export default function Navbar() {
               <img
                 src="/favicon.ico"
                 alt="Logo"
+                width={32}
+                height={32}
                 className="h-8 w-8 object-contain relative top-[-4px]"
               />
               <span className="align-middle">ꊰꀧ꒒ꉈ꒒ꁄꍈꍈꀧ꒦ꉈ</span>
@@ -162,12 +168,14 @@ export default function Navbar() {
 
       {isMenuOpen && (
         <div
+          data-html2canvas-ignore="true"
           className="fixed inset-0 bg-black bg-opacity-50 z-40"
           onClick={() => setIsMenuOpen(false)}
         />
       )}
 
       <div
+        data-html2canvas-ignore="true"
         className={`fixed inset-y-0 right-0 w-full max-w-sm bg-white transform transition-all duration-500 ease-in-out z-50
                     ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >

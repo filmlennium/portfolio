@@ -72,7 +72,10 @@ export default function KyokaTransition() {
     <>
       {/* 1. Dynamic neon-purple progress bar at top of viewport while capturing */}
       {isCapturing && (
-        <div className="fixed top-0 left-0 right-0 h-[3px] bg-purple-950 z-[99999] overflow-hidden pointer-events-none">
+        <div
+          data-html2canvas-ignore="true"
+          className="fixed top-0 left-0 right-0 h-[3px] bg-purple-950 z-[99999] overflow-hidden pointer-events-none"
+        >
           <div className="h-full bg-gradient-to-r from-purple-500 via-purple-300 to-purple-600 animate-loading-bar" style={{ width: "100%" }} />
           <style jsx>{`
             @keyframes loading-bar {
