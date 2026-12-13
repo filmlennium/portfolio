@@ -194,6 +194,7 @@ export default function Events() {
               Events
             </h1>
           </RevealText>
+          <div aria-hidden="true" className="mt-4 h-[2px] w-12 bg-accent" />
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-secondary md:text-base">
             Speaking, workshops, hackathons, and community activities.
           </p>

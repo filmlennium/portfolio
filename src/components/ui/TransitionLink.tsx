@@ -3,17 +3,22 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTransitionContext } from "../../context/TransitionContext";
+import {
+  useTransitionContext,
+  type NavigationSource,
+} from "../../context/TransitionContext";
 
 interface TransitionLinkProps extends React.ComponentProps<typeof Link> {
   href: string;
   children: React.ReactNode;
+  transitionSource?: NavigationSource;
 }
 
 export default function TransitionLink({
   href,
   children,
   onClick,
+  transitionSource = "default",
   ...props
 }: TransitionLinkProps) {
   const pathname = usePathname();
@@ -42,7 +47,7 @@ export default function TransitionLink({
 
     if (isTransitioning || pathname === href) return;
 
-    navigateTo(href);
+    navigateTo(href, { source: transitionSource });
   };
 
   return (

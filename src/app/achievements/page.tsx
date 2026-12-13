@@ -332,6 +332,7 @@ export default function Achievements() {
               Achievements
             </h1>
           </RevealText>
+          <div aria-hidden="true" className="mt-4 h-[2px] w-12 bg-accent" />
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-secondary md:text-base">
             Awards, certifications, and professional recognitions.
           </p>
@@ -343,7 +344,7 @@ export default function Achievements() {
               onClick={() => setSelectedCategories([])}
               className={`border px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
                 selectedCategories.length === 0
-                  ? "border-ink bg-ink text-paper"
+                  ? "border-accent bg-accent text-paper"
                   : "border-rule bg-surface text-ink-secondary hover:border-ink hover:text-ink"
               }`}
             >

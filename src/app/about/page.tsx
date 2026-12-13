@@ -74,6 +74,7 @@ export default function About() {
               About
             </h1>
           </RevealText>
+          <div aria-hidden="true" className="mt-4 h-[2px] w-12 bg-accent" />
 
           <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="space-y-4 md:col-span-8">
@@ -121,7 +122,7 @@ export default function About() {
                   delay={index * 0.06}
                   className="grid grid-cols-1 gap-2 py-6 first:pt-0 last:pb-0 sm:grid-cols-12 sm:gap-6"
                 >
-                  <div className="font-mono text-xs tabular-nums text-ink-muted sm:col-span-3 sm:pt-1">
+                  <div className="font-mono text-xs font-medium tabular-nums text-accent sm:col-span-3 sm:pt-1">
                     {edu.year}
                   </div>
                   <div className="sm:col-span-9">

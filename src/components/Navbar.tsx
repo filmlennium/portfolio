@@ -1,9 +1,9 @@
 // src/components/Navbar.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import TransitionLink from "./ui/TransitionLink";
 
@@ -22,9 +22,33 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Contact", path: "/contact" },
 ];
 
+// Ultra-thin vertical Reiatsu wisps pinned strictly to the outer left & right edges
+const NAV_REIATSU_LANCES = [
+  { side: "left" as const, offset: 3, w: 1.5, h: 18, dur: "1.8s", delay: "0.0s", opacity: 0.55 },
+  { side: "left" as const, offset: 7, w: 1, h: 14, dur: "2.15s", delay: "0.65s", opacity: 0.35 },
+  { side: "right" as const, offset: 3, w: 1.5, h: 18, dur: "1.9s", delay: "0.3s", opacity: 0.55 },
+  { side: "right" as const, offset: 7, w: 1, h: 14, dur: "2.25s", delay: "0.95s", opacity: 0.35 },
+] as const;
+
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
+
+  const activePath = NAV_ITEMS.some((item) => item.path === pathname)
+    ? pathname
+    : null;
+  const indicatorPath = hoveredPath ?? activePath;
+
+  const indicatorTransition = prefersReducedMotion
+    ? { duration: 0 }
+    : {
+        type: "spring" as const,
+        stiffness: 460,
+        damping: 35,
+        mass: 0.7,
+      };
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
@@ -33,9 +57,10 @@ export default function Navbar() {
     };
   }, [isMenuOpen]);
 
-  // Close mobile menu on route change
+  // Close mobile menu and clear hover state on route change
   useEffect(() => {
     setIsMenuOpen(false);
+    setHoveredPath(null);
   }, [pathname]);
 
   return (
@@ -45,6 +70,7 @@ export default function Navbar() {
           {/* Brand Chess Mark & Wordmark */}
           <TransitionLink
             href="/"
+            transitionSource="navbar"
             className="group inline-flex items-center gap-2.5 focus-visible:outline-accent"
           >
             <img
@@ -60,43 +86,115 @@ export default function Navbar() {
           </TransitionLink>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-1 md:flex">
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.path;
-              return (
-                <TransitionLink
-                  key={item.path}
-                  href={item.path}
-                  className={`relative px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
-                    isActive
-                      ? "text-ink"
-                      : "text-ink-muted hover:text-ink"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-underline"
-                      transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 34,
-                      }}
-                      className="absolute right-3.5 bottom-0.5 left-3.5 h-[2px] bg-accent"
-                    />
-                  )}
-                </TransitionLink>
-              );
-            })}
+          <div className="hidden items-center md:flex">
+            <LayoutGroup id="navbar-desktop">
+              <div
+                className="flex items-center gap-0.5"
+                onMouseLeave={() => setHoveredPath(null)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) {
+                    setHoveredPath(null);
+                  }
+                }}
+              >
+                {NAV_ITEMS.map((item) => {
+                  const isActive = pathname === item.path;
+                  const isHovered = hoveredPath === item.path;
+                  const isIndicatorHere = indicatorPath === item.path;
+                  const isDimmed = hoveredPath !== null && !isHovered;
+
+                  return (
+                    <TransitionLink
+                      key={item.path}
+                      href={item.path}
+                      transitionSource="navbar"
+                      onMouseEnter={() => setHoveredPath(item.path)}
+                      onFocus={() => setHoveredPath(item.path)}
+                      className={`relative px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                        isHovered || (isActive && hoveredPath === null)
+                          ? "text-ink"
+                          : isActive && isDimmed
+                            ? "text-ink/70"
+                            : isDimmed
+                              ? "text-ink-muted/45"
+                              : "text-ink-muted hover:text-ink"
+                      }`}
+                    >
+                      <AnimatePresence>
+                        {isHovered && (
+                          <motion.span
+                            layoutId="nav-hover-highlight"
+                            aria-hidden="true"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{
+                              layout: indicatorTransition,
+                              opacity: { duration: prefersReducedMotion ? 0 : 0.16 },
+                            }}
+                            className="pointer-events-none absolute inset-0 overflow-hidden border border-accent/25"
+                          >
+                            {/* Edge-only rising Reiatsu wisps flanking the text */}
+                            {!prefersReducedMotion &&
+                              NAV_REIATSU_LANCES.map((lance, idx) => (
+                                <span
+                                  key={`nav-lance-${idx}`}
+                                  className="nav-reiatsu-lance absolute bottom-0 will-change-transform"
+                                  style={
+                                    {
+                                      [lance.side]: `${lance.offset}px`,
+                                      width: lance.w,
+                                      height: lance.h,
+                                      clipPath:
+                                        "polygon(50% 0%, 100% 42%, 50% 100%, 0% 42%)",
+                                      background:
+                                        "linear-gradient(180deg, rgba(168,85,247,0) 0%, #7C3AED 45%, #5B21B6 85%, rgba(91,33,182,0) 100%)",
+                                      "--nav-lance-dur": lance.dur,
+                                      "--nav-lance-delay": lance.delay,
+                                      "--nav-lance-opacity": lance.opacity,
+                                    } as React.CSSProperties
+                                  }
+                                />
+                              ))}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+
+                      <span className="relative z-10">{item.label}</span>
+
+                      <AnimatePresence>
+                        {isIndicatorHere && (
+                          <motion.span
+                            layoutId="nav-active-underline"
+                            aria-hidden="true"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{
+                              layout: indicatorTransition,
+                              opacity: { duration: prefersReducedMotion ? 0 : 0.16 },
+                            }}
+                            className="pointer-events-none absolute right-3.5 bottom-0.5 left-3.5 z-10 h-[2px] bg-accent"
+                          />
+                        )}
+                      </AnimatePresence>
+                    </TransitionLink>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
 
             <a
               href="/Waranthorn-Chansawang-resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-4 inline-flex items-center gap-1.5 border border-ink bg-ink px-4 py-1.5 text-xs font-semibold tracking-[0.08em] text-paper uppercase transition-colors duration-200 hover:border-accent hover:bg-accent"
+              className="group ml-4 inline-flex items-center gap-1.5 border border-ink bg-ink px-4 py-1.5 text-xs font-semibold tracking-[0.08em] text-paper uppercase transition-colors duration-200 hover:border-accent hover:bg-accent"
             >
               <span>Resume</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
 
@@ -175,6 +273,7 @@ export default function Navbar() {
                     >
                       <TransitionLink
                         href={item.path}
+                        transitionSource="navbar"
                         onClick={() => setIsMenuOpen(false)}
                         className={`flex items-center justify-between border-b border-rule py-4 font-display text-lg font-semibold tracking-tight transition-colors ${
                           isActive ? "text-accent" : "text-ink hover:text-accent"

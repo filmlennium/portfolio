@@ -39,6 +39,7 @@ export default function Experience() {
               Experience
             </h1>
           </RevealText>
+          <div aria-hidden="true" className="mt-4 h-[2px] w-12 bg-accent" />
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-secondary md:text-base">
             A chronological record of roles, engineering work, and measurable
             impact.
@@ -80,7 +81,7 @@ export default function Experience() {
                       )}
 
                       <div>
-                        <div className="font-mono text-xs font-medium tabular-nums text-ink">
+                        <div className="font-mono text-xs font-medium tabular-nums text-accent">
                           {exp.period}
                         </div>
                         <div className="mt-1.5 inline-flex items-center border border-rule bg-surface px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ink-muted">

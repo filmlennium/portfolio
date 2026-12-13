@@ -1,10 +1,13 @@
 // src/app/page.tsx
 "use client";
 
+import { useCallback, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import TransitionLink from "../components/ui/TransitionLink";
 import { RevealText, HairlineRule } from "../components/ui/EditorialMotion";
+import StandAtTheTopIntro from "../components/ui/StandAtTheTopIntro";
+import SpiritualPressure from "../components/ui/SpiritualPressure";
 import { projectsData } from "../data/projects";
 import { experiencesData } from "../data/experiences";
 import { achievementsData } from "../data/achievements";
@@ -38,40 +41,16 @@ const DIRECTORY = [
 
 export default function Home() {
   const prefersReducedMotion = useReducedMotion();
+  const [reiatsuActive, setReiatsuActive] = useState(false);
+
+  const handleIntroComplete = useCallback(() => {
+    setReiatsuActive(true);
+  }, []);
 
   return (
     <div className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden bg-paper">
-      {/* Architectural diagonal slash line — subtle Kubo cover geometry */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        preserveAspectRatio="none"
-        viewBox="0 0 1440 900"
-      >
-        <motion.line
-          x1="1080"
-          y1="0"
-          x2="460"
-          y2="900"
-          stroke="#E4E4E7"
-          strokeWidth="1"
-          initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.05, delay: 0.12, ease: EDITORIAL_EASE }}
-        />
-        <motion.line
-          x1="1096"
-          y1="0"
-          x2="476"
-          y2="900"
-          stroke="#5B21B6"
-          strokeWidth="1"
-          strokeOpacity="0.22"
-          initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.15, delay: 0.22, ease: EDITORIAL_EASE }}
-        />
-      </svg>
+      <StandAtTheTopIntro onComplete={handleIntroComplete} />
+      <SpiritualPressure active={reiatsuActive} />
 
       {/* Main Volume-Cover Composition */}
       <section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-14 md:px-10 md:py-20">
@@ -86,13 +65,21 @@ export default function Home() {
               </h1>
             </RevealText>
 
+            <motion.div
+              aria-hidden="true"
+              initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.55, delay: 0.16, ease: EDITORIAL_EASE }}
+              className="mt-6 h-[2px] w-14 origin-left bg-accent"
+            />
+
             <motion.p
               initial={
                 prefersReducedMotion ? false : { opacity: 0, y: 12 }
               }
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2, ease: EDITORIAL_EASE }}
-              className="mt-7 max-w-xl text-base leading-relaxed text-ink-secondary md:text-lg"
+              className="mt-6 max-w-xl text-base leading-relaxed text-ink-secondary md:text-lg"
             >
               Computer Engineer from Chulalongkorn University focused on
               business analysis—translating technical depth into clear,
@@ -110,7 +97,7 @@ export default function Home() {
             >
               <TransitionLink
                 href="/projects"
-                className="group inline-flex items-center gap-3 border border-ink bg-ink px-6 py-3.5 text-xs font-semibold tracking-[0.1em] text-paper uppercase transition-colors duration-200 hover:border-accent hover:bg-accent"
+                className="group inline-flex items-center gap-3 border border-accent bg-accent px-6 py-3.5 text-xs font-semibold tracking-[0.1em] text-paper uppercase transition-colors duration-200 hover:border-accent-hover hover:bg-accent-hover"
               >
                 <span>Selected Projects</span>
                 <ArrowRight
@@ -199,7 +186,7 @@ export default function Home() {
                     aria-hidden="true"
                   />
                 </div>
-                <span className="mt-2 font-mono text-xs tabular-nums text-ink-muted">
+                <span className="mt-2 font-mono text-xs font-medium tabular-nums text-accent/85 transition-colors group-hover:text-accent">
                   {item.meta}
                 </span>
               </TransitionLink>

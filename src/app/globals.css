@@ -117,8 +117,462 @@
   animation: fadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Kurohitsugi (Hadō #90) 3D Cube Cursor Animations */
+@keyframes kurohitsugi-tumble {
+  0% {
+    transform: rotateX(-28deg) rotateY(35deg) rotateZ(4deg);
+  }
+  50% {
+    transform: rotateX(-18deg) rotateY(215deg) rotateZ(-4deg);
+  }
+  100% {
+    transform: rotateX(-28deg) rotateY(395deg) rotateZ(4deg);
+  }
+}
+
+.kurohitsugi-cube-spin {
+  transform-style: preserve-3d;
+  animation: kurohitsugi-tumble 7s linear infinite;
+}
+
+/* Hide native browser cursor only when Kurohitsugi cursor is active */
+html.kurohitsugi-cursor-active,
+html.kurohitsugi-cursor-active * {
+  cursor: none !important;
+}
+
+html.kurohitsugi-cursor-active input,
+html.kurohitsugi-cursor-active textarea,
+html.kurohitsugi-cursor-active [contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* Aizen Spiritual Pressure (Reiatsu 00:11-00:13) Home Animations */
+@keyframes reiatsu-lance {
+  0% {
+    transform: translate3d(0, 115vh, 0) scaleY(0.75);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--lance-opacity, 0.85);
+  }
+  80% {
+    opacity: var(--lance-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(0, -35vh, 0) scaleY(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes reiatsu-spark {
+  0% {
+    transform: translate3d(0, 30px, 0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(var(--spark-dx, 0px), -58vh, 0) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes reiatsu-flame-breathe {
+  0%,
+  100% {
+    transform: scaleY(0.9) translateY(5%);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1.16) translateY(-3%);
+    opacity: 1;
+  }
+}
+
+.reiatsu-lance {
+  animation: reiatsu-lance var(--lance-dur, 2.2s) cubic-bezier(0.22, 0.61, 0.36, 1)
+    var(--lance-delay, 0s) infinite;
+}
+
+.reiatsu-spark {
+  animation: reiatsu-spark var(--spark-dur, 3.2s) linear var(--spark-delay, 0s)
+    infinite;
+}
+
+.reiatsu-flame {
+  transform-origin: bottom center;
+  animation: reiatsu-flame-breathe var(--flame-dur, 3.6s) ease-in-out
+    var(--flame-delay, 0s) infinite;
+}
+
+/* Compact Navbar Hover Reiatsu Animations */
+@keyframes nav-reiatsu-lance {
+  0% {
+    transform: translate3d(0, 120%, 0) scaleY(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--nav-lance-opacity, 0.8);
+  }
+  75% {
+    opacity: var(--nav-lance-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(0, -140%, 0) scaleY(1.2);
+    opacity: 0;
+  }
+}
+
+.nav-reiatsu-lance {
+  animation: nav-reiatsu-lance var(--nav-lance-dur, 1.9s)
+    cubic-bezier(0.22, 0.61, 0.36, 1) var(--nav-lance-delay, 0s) infinite;
+}
+
+/* Kyōka Suigetsu Shatter — 100% GPU-composited CSS keyframes (zero drop-shadow blur) */
+@keyframes kyoka-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kyoka-crack-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kyoka-hotspot-in {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.25, 0.25, 1);
+  }
+  65% {
+    opacity: 1;
+    transform: scale3d(1.12, 1.12, 1);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes kyoka-hotspot-out {
+  from {
+    opacity: 0.9;
+    transform: scale3d(1, 1, 1);
+  }
+  to {
+    opacity: 0;
+    transform: scale3d(1.85, 1.85, 1);
+  }
+}
+
+@keyframes kyoka-shard-explode {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg)
+      rotateZ(0deg);
+  }
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0)
+      scale3d(var(--sc, 1), var(--sc, 1), 1) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));
+  }
+}
+
+@keyframes kyoka-sliver-fly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(0.75, 0.75, 1) rotateZ(0deg)
+      rotateY(0deg);
+  }
+  52% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0)
+      scale3d(1.35, 1.35, 1) rotateZ(var(--rz, 0deg)) rotateY(var(--ry, 0deg));
+  }
+}
+
+@keyframes kyoka-flash-out {
+  0% {
+    opacity: 0.45;
+    transform: scale3d(0.96, 0.96, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(1.14, 1.14, 1);
+  }
+}
+
+.kyoka-veil {
+  animation: kyoka-fade-in 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kyoka-shattering .kyoka-veil {
+  animation: none;
+  opacity: 0;
+}
+
+.kyoka-crack-layer {
+  transition: opacity 0.1s ease-out;
+}
+
+.kyoka-shattering .kyoka-crack-layer {
+  opacity: 0;
+}
+
+.kyoka-crack-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: kyoka-crack-draw var(--cdur, 0.18s) cubic-bezier(0.16, 1, 0.3, 1)
+    var(--cdel, 0s) forwards;
+}
+
+.kyoka-hotspot {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: kyoka-hotspot-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) var(--hdel, 0s)
+    forwards;
+}
+
+.kyoka-shattering .kyoka-hotspot {
+  animation: kyoka-hotspot-out 0.14s ease-out forwards;
+}
+
+.kyoka-shard {
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  contain: layout style;
+  animation: kyoka-fade-in 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kyoka-shattering .kyoka-shard {
+  opacity: 1;
+  animation: kyoka-shard-explode var(--dur, 0.56s)
+    cubic-bezier(0.18, 0.88, 0.32, 1) var(--del, 0s) forwards;
+}
+
+.kyoka-flash {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.kyoka-shattering .kyoka-flash {
+  animation: kyoka-flash-out 0.2s ease-out forwards;
+}
+
+.kyoka-sliver {
+  opacity: 0;
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+.kyoka-shattering .kyoka-sliver {
+  animation: kyoka-sliver-fly 0.46s cubic-bezier(0.18, 0.88, 0.32, 1)
+    var(--del, 0s) forwards;
+}
+
+/* Zanpakutō Sword-Slash Transition — 100% GPU-composited CSS keyframes */
+@keyframes slash-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slash-stroke-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.92;
+  }
+}
+
+@keyframes slash-edge-ignite {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slash-half-top-sever {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(-3.2vw, 2.24vh, 0) rotate(0deg);
+  }
+  62% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-26vw, -36vh, 0) rotate(-3deg);
+  }
+}
+
+@keyframes slash-half-bottom-sever {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(3.2vw, -2.24vh, 0) rotate(0deg);
+  }
+  62% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26vw, 36vh, 0) rotate(-3deg);
+  }
+}
+
+@keyframes slash-impact-flash-out {
+  0% {
+    opacity: 0.9;
+    transform: scale3d(0.96, 0.96, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(1.16, 1.16, 1);
+  }
+}
+
+@keyframes slash-spark-fly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(0.7, 0.7, 1) rotate(var(--rz, -22deg));
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0)
+      scale3d(1.25, 1.25, 1) rotate(var(--rz, -22deg));
+  }
+}
+
+.slash-half {
+  opacity: 0;
+  will-change: transform, opacity;
+  contain: layout style;
+  animation: slash-fade-in 0.11s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slash-edge-glow {
+  opacity: 0;
+  animation: slash-edge-ignite 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slash-severing .slash-edge-glow {
+  animation: none;
+  opacity: 1;
+}
+
+.slash-severing .slash-half-top {
+  opacity: 1;
+  animation: slash-half-top-sever 0.66s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slash-severing .slash-half-bottom {
+  opacity: 1;
+  animation: slash-half-bottom-sever 0.66s cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+.slash-blade-layer {
+  transition: opacity 0.12s ease-out;
+}
+
+.slash-severing .slash-blade-layer {
+  opacity: 0;
+}
+
+.slash-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: slash-stroke-draw 0.2s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+}
+
+.slash-impact-flash {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.slash-severing .slash-impact-flash {
+  animation: slash-impact-flash-out 0.24s ease-out forwards;
+}
+
+.slash-spark {
+  opacity: 0;
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+.slash-severing .slash-spark {
+  animation: slash-spark-fly 0.48s cubic-bezier(0.18, 0.88, 0.32, 1)
+    var(--del, 0s) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .kurohitsugi-cube-spin,
+  .reiatsu-lance,
+  .reiatsu-spark,
+  .reiatsu-flame,
+  .nav-reiatsu-lance,
+  .kyoka-veil,
+  .kyoka-crack-path,
+  .kyoka-hotspot,
+  .kyoka-shard,
+  .kyoka-flash,
+  .kyoka-sliver,
+  .slash-half,
+  .slash-edge-glow,
+  .slash-stroke,
+  .slash-impact-flash,
+  .slash-spark {
+    animation: none;
   }
 }
