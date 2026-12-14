@@ -6,7 +6,7 @@ Project conventions and unwritten constraints for Waranthorn Chansawang's portfo
 
 - **Visual world:** Stark *Bleach* (TYBW) editorial minimalism tailored for engineering and business-analyst recruiters—gallery paper (`--paper`), sumi ink (`--ink`), `1px` hairline dividers (`--rule`), sharp corners (`rounded-none`), and a single **Aizen Violet** accent (`--accent`, `#5B21B6`).
 - **Color tokens & Tailwind v3:** Tokens in `src/app/globals.css` are stored as RGB channel triplets so Tailwind opacity modifiers (`bg-ink/85`, `bg-paper/90`, `border-rule/70`) resolve properly. Keep `tailwind.config.js` and `tailwind.config.ts` in sync whenever adding or renaming tokens.
-- **Typography:** Loaded via `next/font/google` in `src/app/layout.tsx`: `Archivo` (`font-display`), `Plus Jakarta Sans` (`font-sans`), `JetBrains Mono` (`font-mono` with `tabular-nums` for dates, periods, and counts), and `Shippori Mincho` (`font-jp` for `妥協は死`).
+- **Typography:** Self-hosted via `@fontsource/*` in `src/app/layout.tsx` with CSS variables in `src/app/globals.css`: `Archivo` (`font-display`), `Plus Jakarta Sans` (`font-sans`), `JetBrains Mono` (`font-mono` with `tabular-nums` for dates, periods, and counts), and `Shippori Mincho` (`font-jp` for `妥協は死`).
 - **Brand mark:** Use the original faceted chess icon at `public/favicon.ico` for both the navbar logo and browser tab favicon.
 - **Layout discipline:** Let page headings carry their own weight without eyebrow/kicker labels above them, declare card elevation once via crisp `1px` borders, and use subtle monochrome-to-color hover reveals on project/event/achievement imagery.
 
@@ -22,4 +22,4 @@ Project conventions and unwritten constraints for Waranthorn Chansawang's portfo
 
 - **Data source of truth:** Portfolio entries live in `src/data/` (`projects.ts`, `experiences.ts`, `achievements.ts`, `events.ts`). Add or edit entries there rather than hardcoding items in page components; the home directory strip derives its counts from these files.
 - **Hydration safety:** Keep `suppressHydrationWarning` on `<html>` and `<body>` in `src/app/layout.tsx` to absorb browser-extension attributes (e.g., `one-sec-browser-extension-id`).
-- **Verification:** Run `npx tsc --noEmit` after edits; `npm run build` fetches `next/font/google` assets and requires network access. Confirm zero horizontal overflow on both desktop (`1440px`) and mobile (`390px`) after layout changes.
+- **Verification:** Run `npx tsc --noEmit` and `npm run build` after edits. Confirm zero horizontal overflow on both desktop (`1440px`) and mobile (`390px`) after layout changes.

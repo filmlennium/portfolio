@@ -14,6 +14,10 @@
   --accent: 91 33 182;
   --accent-hover: 76 29 149;
   --accent-soft: 237 233 254;
+  --font-display: "Archivo";
+  --font-sans: "Plus Jakarta Sans";
+  --font-mono: "JetBrains Mono";
+  --font-jp: "Shippori Mincho";
 }
 
 @layer base {
