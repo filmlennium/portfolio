@@ -5,48 +5,48 @@ import { motion, useReducedMotion } from "framer-motion";
 
 // Tall, razor-sharp tapered vertical Reiatsu lances shooting straight upward (00:11-00:13)
 const REIATSU_LANCES = [
-  { left: "4%", w: 4, h: 240, dur: "1.9s", delay: "0.0s", opacity: 0.78, bright: true },
-  { left: "9%", w: 2, h: 165, dur: "2.5s", delay: "0.9s", opacity: 0.55, bright: false },
-  { left: "16%", w: 5, h: 310, dur: "2.1s", delay: "0.4s", opacity: 0.82, bright: true },
-  { left: "23%", w: 2.5, h: 190, dur: "2.8s", delay: "1.5s", opacity: 0.45, bright: false },
-  { left: "31%", w: 3, h: 220, dur: "2.4s", delay: "0.7s", opacity: 0.38, bright: false },
-  { left: "41%", w: 2, h: 150, dur: "2.9s", delay: "1.9s", opacity: 0.32, bright: false },
-  { left: "53%", w: 2.5, h: 180, dur: "2.6s", delay: "1.1s", opacity: 0.34, bright: false },
-  { left: "64%", w: 3, h: 210, dur: "2.3s", delay: "0.3s", opacity: 0.42, bright: false },
-  { left: "73%", w: 4.5, h: 280, dur: "2.0s", delay: "1.2s", opacity: 0.72, bright: true },
-  { left: "81%", w: 2.5, h: 175, dur: "2.7s", delay: "0.6s", opacity: 0.52, bright: false },
-  { left: "87%", w: 5, h: 320, dur: "1.85s", delay: "1.6s", opacity: 0.85, bright: true },
-  { left: "93%", w: 3, h: 210, dur: "2.2s", delay: "0.2s", opacity: 0.68, bright: true },
-  { left: "97%", w: 2, h: 155, dur: "2.6s", delay: "1.0s", opacity: 0.48, bright: false },
+  { left: "4%", w: 4, h: 240, dur: "1.45s", delay: "0.0s", opacity: 0.78, bright: true },
+  { left: "9%", w: 2, h: 165, dur: "1.8s", delay: "0.35s", opacity: 0.55, bright: false },
+  { left: "16%", w: 5, h: 310, dur: "1.55s", delay: "0.15s", opacity: 0.82, bright: true },
+  { left: "23%", w: 2.5, h: 190, dur: "1.95s", delay: "0.55s", opacity: 0.45, bright: false },
+  { left: "31%", w: 3, h: 220, dur: "1.75s", delay: "0.25s", opacity: 0.38, bright: false },
+  { left: "41%", w: 2, h: 150, dur: "2.0s", delay: "0.65s", opacity: 0.32, bright: false },
+  { left: "53%", w: 2.5, h: 180, dur: "1.85s", delay: "0.4s", opacity: 0.34, bright: false },
+  { left: "64%", w: 3, h: 210, dur: "1.7s", delay: "0.1s", opacity: 0.42, bright: false },
+  { left: "73%", w: 4.5, h: 280, dur: "1.5s", delay: "0.45s", opacity: 0.72, bright: true },
+  { left: "81%", w: 2.5, h: 175, dur: "1.9s", delay: "0.2s", opacity: 0.52, bright: false },
+  { left: "87%", w: 5, h: 320, dur: "1.4s", delay: "0.6s", opacity: 0.85, bright: true },
+  { left: "93%", w: 3, h: 210, dur: "1.6s", delay: "0.08s", opacity: 0.68, bright: true },
+  { left: "97%", w: 2, h: 155, dur: "1.85s", delay: "0.38s", opacity: 0.48, bright: false },
 ] as const;
 
 // Pinpoint glowing violet-white & faint pale-gold Reiatsu sparks rising upward (00:11-00:13)
 const REIATSU_SPARKS = [
-  { left: "7%", bottom: "6%", size: 3, dur: "2.8s", delay: "0.2s", dx: "8px", gold: false },
-  { left: "13%", bottom: "14%", size: 2.5, dur: "3.4s", delay: "1.1s", dx: "-6px", gold: true },
-  { left: "19%", bottom: "4%", size: 3.5, dur: "2.6s", delay: "0.5s", dx: "10px", gold: false },
-  { left: "27%", bottom: "10%", size: 2, dur: "3.9s", delay: "1.8s", dx: "-8px", gold: false },
-  { left: "36%", bottom: "8%", size: 2.5, dur: "3.5s", delay: "0.9s", dx: "6px", gold: true },
-  { left: "46%", bottom: "5%", size: 2, dur: "4.1s", delay: "2.2s", dx: "-5px", gold: false },
-  { left: "57%", bottom: "12%", size: 2.5, dur: "3.6s", delay: "1.4s", dx: "7px", gold: false },
-  { left: "68%", bottom: "7%", size: 3, dur: "2.9s", delay: "0.4s", dx: "-9px", gold: true },
-  { left: "76%", bottom: "15%", size: 2.5, dur: "3.2s", delay: "1.7s", dx: "8px", gold: false },
-  { left: "84%", bottom: "5%", size: 3.5, dur: "2.5s", delay: "0.8s", dx: "-7px", gold: false },
-  { left: "90%", bottom: "11%", size: 3, dur: "2.7s", delay: "1.5s", dx: "5px", gold: true },
-  { left: "95%", bottom: "8%", size: 2.5, dur: "3.1s", delay: "0.1s", dx: "-6px", gold: false },
+  { left: "7%", bottom: "6%", size: 3, dur: "1.9s", delay: "0.08s", dx: "8px", gold: false },
+  { left: "13%", bottom: "14%", size: 2.5, dur: "2.2s", delay: "0.4s", dx: "-6px", gold: true },
+  { left: "19%", bottom: "4%", size: 3.5, dur: "1.8s", delay: "0.18s", dx: "10px", gold: false },
+  { left: "27%", bottom: "10%", size: 2, dur: "2.35s", delay: "0.58s", dx: "-8px", gold: false },
+  { left: "36%", bottom: "8%", size: 2.5, dur: "2.15s", delay: "0.32s", dx: "6px", gold: true },
+  { left: "46%", bottom: "5%", size: 2, dur: "2.4s", delay: "0.65s", dx: "-5px", gold: false },
+  { left: "57%", bottom: "12%", size: 2.5, dur: "2.25s", delay: "0.48s", dx: "7px", gold: false },
+  { left: "68%", bottom: "7%", size: 3, dur: "1.95s", delay: "0.14s", dx: "-9px", gold: true },
+  { left: "76%", bottom: "15%", size: 2.5, dur: "2.1s", delay: "0.52s", dx: "8px", gold: false },
+  { left: "84%", bottom: "5%", size: 3.5, dur: "1.75s", delay: "0.28s", dx: "-7px", gold: false },
+  { left: "90%", bottom: "11%", size: 3, dur: "1.85s", delay: "0.5s", dx: "5px", gold: true },
+  { left: "95%", bottom: "8%", size: 2.5, dur: "2.05s", delay: "0.04s", dx: "-6px", gold: false },
 ] as const;
 
 // Rising Aizen Violet Reiatsu flame curtains concentrated along the left/right flanks
 const FLAME_COLUMNS = [
-  { left: "-2%", width: "16%", height: "54vh", dur: "3.4s", delay: "0s", opacity: 0.2 },
-  { left: "9%", width: "14%", height: "38vh", dur: "4.1s", delay: "0.6s", opacity: 0.14 },
-  { left: "20%", width: "13%", height: "24vh", dur: "4.6s", delay: "1.2s", opacity: 0.08 },
-  { left: "66%", width: "14%", height: "26vh", dur: "4.4s", delay: "0.9s", opacity: 0.09 },
-  { left: "77%", width: "14%", height: "42vh", dur: "3.8s", delay: "0.3s", opacity: 0.15 },
-  { left: "87%", width: "16%", height: "56vh", dur: "3.3s", delay: "0.8s", opacity: 0.21 },
+  { left: "-2%", width: "16%", height: "54vh", dur: "2.4s", delay: "0s", opacity: 0.2 },
+  { left: "9%", width: "14%", height: "38vh", dur: "2.8s", delay: "0.25s", opacity: 0.14 },
+  { left: "20%", width: "13%", height: "24vh", dur: "3.1s", delay: "0.45s", opacity: 0.08 },
+  { left: "66%", width: "14%", height: "26vh", dur: "3.0s", delay: "0.35s", opacity: 0.09 },
+  { left: "77%", width: "14%", height: "42vh", dur: "2.6s", delay: "0.15s", opacity: 0.15 },
+  { left: "87%", width: "16%", height: "56vh", dur: "2.3s", delay: "0.3s", opacity: 0.21 },
 ] as const;
 
-const REIATSU_DURATION_MS = 3000;
+const REIATSU_DURATION_MS = 1500;
 const FADE_OUT_MS = 700;
 
 interface SpiritualPressureProps {
@@ -54,11 +54,10 @@ interface SpiritualPressureProps {
 }
 
 /**
- * Aizen Spiritual Pressure (Reiatsu 00:11-00:13) — 3-Second Post-Intro Surge:
+ * Aizen Spiritual Pressure (Reiatsu 00:11-00:13) — 1.5-Second Post-Intro Surge:
  * - Triggered when the 00:07-00:11 name reveal finishes (`active={true}`)
- * - Fires a split-second Bleach negative-ink Impact Frame (00:12)
  * - Runs rising tapered vertical Reiatsu lances, sparks, flank flames, and
- *   stepped corner silhouettes for 3 seconds, then fades out cleanly
+ *   stepped corner silhouettes for 1.5 seconds, then fades out cleanly
  */
 export default function SpiritualPressure({ active }: SpiritualPressureProps) {
   const prefersReducedMotion = useReducedMotion();

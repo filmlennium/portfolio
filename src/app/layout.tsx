@@ -18,7 +18,6 @@ import PageTransition from "../components/PageTransition";
 import { Analytics } from "@vercel/analytics/react";
 import { TransitionProvider } from "../context/TransitionContext";
 import KyokaTransition from "../components/ui/KyokaTransition";
-import SwordSlashTransition from "../components/ui/SwordSlashTransition";
 import EditorialCursor from "../components/ui/EditorialCursor";
 
 export const metadata = {
@@ -47,7 +46,6 @@ export default function RootLayout({
             <Footer />
           </div>
           <KyokaTransition />
-          <SwordSlashTransition />
           <EditorialCursor />
           <Analytics />
         </TransitionProvider>

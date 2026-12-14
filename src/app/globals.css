@@ -395,174 +395,40 @@ html.kurohitsugi-cursor-active [contenteditable="true"] {
     var(--del, 0s) forwards;
 }
 
-/* Zanpakutō Sword-Slash Transition — 100% GPU-composited CSS keyframes */
-@keyframes slash-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slash-stroke-draw {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  75% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0.92;
-  }
-}
-
-@keyframes slash-edge-ignite {
-  0% {
-    opacity: 0;
-  }
-  45% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes slash-half-top-sever {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  24% {
-    opacity: 1;
-    transform: translate3d(-3.2vw, 2.24vh, 0) rotate(0deg);
-  }
-  62% {
-    opacity: 0.94;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(-26vw, -36vh, 0) rotate(-3deg);
-  }
-}
-
-@keyframes slash-half-bottom-sever {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  24% {
-    opacity: 1;
-    transform: translate3d(3.2vw, -2.24vh, 0) rotate(0deg);
-  }
-  62% {
-    opacity: 0.94;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(26vw, 36vh, 0) rotate(-3deg);
-  }
-}
-
-@keyframes slash-impact-flash-out {
-  0% {
-    opacity: 0.9;
-    transform: scale3d(0.96, 0.96, 1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale3d(1.16, 1.16, 1);
-  }
-}
-
-@keyframes slash-spark-fly {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale3d(0.7, 0.7, 1) rotate(var(--rz, -22deg));
-  }
-  50% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0)
-      scale3d(1.25, 1.25, 1) rotate(var(--rz, -22deg));
-  }
-}
-
-.slash-half {
-  opacity: 0;
-  will-change: transform, opacity;
-  contain: layout style;
-  animation: slash-fade-in 0.11s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.slash-edge-glow {
-  opacity: 0;
-  animation: slash-edge-ignite 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.slash-severing .slash-edge-glow {
-  animation: none;
-  opacity: 1;
-}
-
-.slash-severing .slash-half-top {
-  opacity: 1;
-  animation: slash-half-top-sever 0.66s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.slash-severing .slash-half-bottom {
-  opacity: 1;
-  animation: slash-half-bottom-sever 0.66s cubic-bezier(0.22, 1, 0.36, 1)
-    forwards;
-}
-
-.slash-blade-layer {
-  transition: opacity 0.12s ease-out;
-}
-
-.slash-severing .slash-blade-layer {
-  opacity: 0;
-}
-
-.slash-stroke {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: slash-stroke-draw 0.2s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
-}
-
-.slash-impact-flash {
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.slash-severing .slash-impact-flash {
-  animation: slash-impact-flash-out 0.24s ease-out forwards;
-}
-
-.slash-spark {
-  opacity: 0;
-  will-change: transform, opacity;
-  contain: layout style;
-}
-
-.slash-severing .slash-spark {
-  animation: slash-spark-fly 0.48s cubic-bezier(0.18, 0.88, 0.32, 1)
-    var(--del, 0s) forwards;
-}
-
 /* "I Will Stand at the Top" Landing Intro — 100% GPU-composited CSS keyframes */
-@keyframes intro-beam-sweep {
+@keyframes intro-beam-aura-up {
   0% {
-    transform: translate3d(-100%, 42%, 0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
+    transform: translate3d(0, -1.4%, 0);
+  }
+}
+
+@keyframes intro-beam-aura-down {
+  0% {
     transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 1.4%, 0);
+  }
+}
+
+@keyframes intro-beam-core-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -0.8%, 0);
+  }
+}
+
+@keyframes intro-beam-core-down {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0.8%, 0);
   }
 }
 
@@ -642,11 +508,28 @@ html.kurohitsugi-cursor-active [contenteditable="true"] {
   }
 }
 
-.intro-beam {
-  transform: translate3d(-100%, 42%, 0);
+.intro-beam-aura-up {
   will-change: transform;
   contain: layout style;
-  animation: intro-beam-sweep 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+  animation: intro-beam-aura-up 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-beam-aura-down {
+  will-change: transform;
+  contain: layout style;
+  animation: intro-beam-aura-down 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-beam-core-up {
+  will-change: transform;
+  contain: layout style;
+  animation: intro-beam-core-up 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-beam-core-down {
+  will-change: transform;
+  contain: layout style;
+  animation: intro-beam-core-down 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .intro-jaw-top {
@@ -694,7 +577,10 @@ html.kurohitsugi-cursor-active [contenteditable="true"] {
   .reiatsu-spark,
   .reiatsu-flame,
   .nav-reiatsu-lance,
-  .intro-beam,
+  .intro-beam-aura-up,
+  .intro-beam-aura-down,
+  .intro-beam-core-up,
+  .intro-beam-core-down,
   .intro-jaw-top,
   .intro-jaw-bottom,
   .intro-lock,
@@ -704,12 +590,7 @@ html.kurohitsugi-cursor-active [contenteditable="true"] {
   .kyoka-hotspot,
   .kyoka-shard,
   .kyoka-flash,
-  .kyoka-sliver,
-  .slash-half,
-  .slash-edge-glow,
-  .slash-stroke,
-  .slash-impact-flash,
-  .slash-spark {
+  .kyoka-sliver {
     animation: none;
   }
 }

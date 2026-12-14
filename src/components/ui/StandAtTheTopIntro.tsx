@@ -196,51 +196,142 @@ export default function StandAtTheTopIntro({
             className="absolute inset-0 z-0"
           />
 
-          {/* 2. Tapered Blazing Diagonal Energy Beam — 100% GPU-composited translate3d, zero feGaussianBlur */}
-          <svg
+          {/* 2. Tapered Blazing Diagonal Energy Beam — stays in original position while expanding up & down */}
+          <div
             aria-hidden="true"
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="none"
-            className="intro-beam pointer-events-none absolute inset-0 z-10 h-full w-full"
+            className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
           >
-            <defs>
-              <linearGradient id="beam-violet-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#5B21B6" stopOpacity="0.65" />
-                <stop offset="40%" stopColor="#9333EA" stopOpacity="0.92" />
-                <stop offset="80%" stopColor="#C084FC" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#F5D0FE" stopOpacity="0.98" />
-              </linearGradient>
-              <linearGradient id="beam-core-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#E9D5FF" />
-                <stop offset="40%" stopColor="#FFFFFF" />
-                <stop offset="100%" stopColor="#FFFFFF" />
-              </linearGradient>
-            </defs>
+            {/* Feathered violet aura — upper half expands upward */}
+            <svg
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="none"
+              className="intro-beam-aura-up absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <filter
+                  id="beam-outer-blur-up"
+                  x="-10%"
+                  y="-10%"
+                  width="120%"
+                  height="120%"
+                  colorInterpolationFilters="sRGB"
+                >
+                  <feGaussianBlur stdDeviation="15" />
+                </filter>
+                <linearGradient id="beam-violet-grad-up" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#5B21B6" stopOpacity="0.65" />
+                  <stop offset="40%" stopColor="#9333EA" stopOpacity="0.92" />
+                  <stop offset="80%" stopColor="#C084FC" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#F5D0FE" stopOpacity="0.98" />
+                </linearGradient>
+              </defs>
+              <g filter="url(#beam-outer-blur-up)">
+                <path
+                  d="M -60 870 Q 725 650 1500 -60 L 1500 250 Q 840 830 -60 956 Z"
+                  fill="#7C3AED"
+                  fillOpacity="0.38"
+                />
+                <path
+                  d="M -60 894 Q 750 696 1500 4 L 1500 186 Q 815 786 -60 932 Z"
+                  fill="url(#beam-violet-grad-up)"
+                  fillOpacity="0.56"
+                />
+              </g>
+            </svg>
 
-            {/* Wide soft translucent outer violet halo (replaces feGaussianBlur at 0 blur cost) */}
-            <path
-              d="M -60 852 Q 715 628 1500 -92 L 1500 286 Q 852 852 -60 974 Z"
-              fill="#6D28D9"
-              fillOpacity="0.24"
-            />
-            {/* Soft royal-violet curved outer glow */}
-            <path
-              d="M -60 870 Q 725 650 1500 -60 L 1500 250 Q 840 830 -60 956 Z"
-              fill="#7C3AED"
-              fillOpacity="0.48"
-            />
-            {/* Mid electric-violet curved tapered ribbon */}
-            <path
-              d="M -60 894 Q 750 696 1500 4 L 1500 186 Q 815 786 -60 932 Z"
-              fill="url(#beam-violet-grad)"
-              fillOpacity="0.88"
-            />
-            {/* Blazing white curved tapered sword-beam core */}
-            <path
-              d="M -60 906 Q 765 724 1500 50 L 1500 138 Q 795 756 -60 918 Z"
-              fill="url(#beam-core-grad)"
-            />
-          </svg>
+            {/* Feathered violet aura — lower half expands downward */}
+            <svg
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="none"
+              className="intro-beam-aura-down absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <filter
+                  id="beam-outer-blur-down"
+                  x="-10%"
+                  y="-10%"
+                  width="120%"
+                  height="120%"
+                  colorInterpolationFilters="sRGB"
+                >
+                  <feGaussianBlur stdDeviation="15" />
+                </filter>
+                <linearGradient id="beam-violet-grad-down" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#5B21B6" stopOpacity="0.65" />
+                  <stop offset="40%" stopColor="#9333EA" stopOpacity="0.92" />
+                  <stop offset="80%" stopColor="#C084FC" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#F5D0FE" stopOpacity="0.98" />
+                </linearGradient>
+              </defs>
+              <g filter="url(#beam-outer-blur-down)">
+                <path
+                  d="M -60 870 Q 725 650 1500 -60 L 1500 250 Q 840 830 -60 956 Z"
+                  fill="#7C3AED"
+                  fillOpacity="0.38"
+                />
+                <path
+                  d="M -60 894 Q 750 696 1500 4 L 1500 186 Q 815 786 -60 932 Z"
+                  fill="url(#beam-violet-grad-down)"
+                  fillOpacity="0.56"
+                />
+              </g>
+            </svg>
+
+            {/* Razor-sharp white core — fixed centerline + symmetric up/down expansion */}
+            <svg
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="none"
+              className="intro-beam-core-up absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <linearGradient id="beam-core-grad-up" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#E9D5FF" />
+                  <stop offset="40%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#FFFFFF" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M -60 906 Q 765 724 1500 50 L 1500 138 Q 795 756 -60 918 Z"
+                fill="url(#beam-core-grad-up)"
+              />
+            </svg>
+
+            <svg
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="none"
+              className="intro-beam-core-down absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <linearGradient id="beam-core-grad-down" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#E9D5FF" />
+                  <stop offset="40%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#FFFFFF" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M -60 906 Q 765 724 1500 50 L 1500 138 Q 795 756 -60 918 Z"
+                fill="url(#beam-core-grad-down)"
+              />
+            </svg>
+
+            <svg
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <linearGradient id="beam-core-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#E9D5FF" />
+                  <stop offset="40%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#FFFFFF" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M -60 906 Q 765 724 1500 50 L 1500 138 Q 795 756 -60 918 Z"
+                fill="url(#beam-core-grad)"
+              />
+            </svg>
+          </div>
 
           {/* 4. TOP Unified Jagged Obsidian Ink Silhouette — GPU-composited translate3d, layered vector aura */}
           <svg

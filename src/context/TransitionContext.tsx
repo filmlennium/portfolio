@@ -12,7 +12,7 @@ import React, {
 import { usePathname, useRouter } from "next/navigation";
 
 export type TransitionPhase = "idle" | "fracturing" | "shattering";
-export type TransitionEffect = "kyoka" | "slash";
+export type TransitionEffect = "kyoka";
 export type NavigationSource = "default" | "navbar";
 
 export interface NavigateOptions {
@@ -34,10 +34,6 @@ const KYOKA_FRACTURE_MS = 290;
 const KYOKA_SETTLE_MS = 85;
 const KYOKA_SHATTER_MS = 620;
 
-const SLASH_STRIKE_MS = 310;
-const SLASH_SETTLE_MS = 90;
-const SLASH_SPLIT_MS = 680;
-
 const SAFETY_FALLBACK_MS = 950;
 const SHATTER_CHANCE = 0.3;
 
@@ -45,12 +41,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [phase, setPhase] = useState<TransitionPhase>("idle");
-  const [effect, setEffect] = useState<TransitionEffect>("kyoka");
 
   const phaseRef = useRef<TransitionPhase>("idle");
-  const effectRef = useRef<TransitionEffect>("kyoka");
-  const hasLandedHomeRef = useRef(pathname === "/");
-  const hasUsedFirstNavSlashRef = useRef(false);
   const justShatteredRef = useRef(false);
   const targetPathRef = useRef<string | null>(null);
   const navTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -76,12 +68,6 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       safetyTimerRef.current = null;
     }
 
-    const activeEffect = effectRef.current;
-    const settleMs =
-      activeEffect === "slash" ? SLASH_SETTLE_MS : KYOKA_SETTLE_MS;
-    const exitMs =
-      activeEffect === "slash" ? SLASH_SPLIT_MS : KYOKA_SHATTER_MS;
-
     outTimerRef.current = setTimeout(() => {
       phaseRef.current = "shattering";
       setPhase("shattering");
@@ -90,12 +76,12 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         phaseRef.current = "idle";
         targetPathRef.current = null;
         setPhase("idle");
-      }, exitMs);
-    }, settleMs);
+      }, KYOKA_SHATTER_MS);
+    }, KYOKA_SETTLE_MS);
   }, []);
 
   const navigateTo = useCallback(
-    (href: string, options?: NavigateOptions) => {
+    (href: string) => {
       if (!href || href === pathname) return;
 
       // Respect reduced motion preference
@@ -111,35 +97,6 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
 
       const normalizedHref = href.split("?")[0].split("#")[0];
       if (normalizedHref === pathname) return;
-
-      // After landing on `/` for the first time, the first navbar click triggers
-      // the Zanpakutō sword-slash transition that cuts the target in two upon landing.
-      const isNavbarClick = options?.source === "navbar";
-      const shouldSlash =
-        isNavbarClick &&
-        hasLandedHomeRef.current &&
-        !hasUsedFirstNavSlashRef.current;
-
-      if (shouldSlash) {
-        hasUsedFirstNavSlashRef.current = true;
-        justShatteredRef.current = true;
-        clearAllTimers();
-        targetPathRef.current = href;
-        effectRef.current = "slash";
-        setEffect("slash");
-        phaseRef.current = "fracturing";
-        setPhase("fracturing");
-
-        navTimerRef.current = setTimeout(() => {
-          router.push(href);
-          window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-        }, SLASH_STRIKE_MS);
-
-        safetyTimerRef.current = setTimeout(() => {
-          beginShatter();
-        }, SAFETY_FALLBACK_MS);
-        return;
-      }
 
       // 100% shatter when navigating to or from the landing page; ~30% with 1-click cooldown between inner pages
       const touchesLanding = pathname === "/" || normalizedHref === "/";
@@ -157,8 +114,6 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       justShatteredRef.current = true;
       clearAllTimers();
       targetPathRef.current = href;
-      effectRef.current = "kyoka";
-      setEffect("kyoka");
       phaseRef.current = "fracturing";
       setPhase("fracturing");
 
@@ -176,18 +131,10 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     [pathname, router, clearAllTimers, beginShatter]
   );
 
-  // Track when the user has landed on `/` for the first time
-  useEffect(() => {
-    if (pathname === "/" && !hasLandedHomeRef.current) {
-      hasLandedHomeRef.current = true;
-    }
-  }, [pathname]);
-
   // Initial load / refresh of `/` is handled by StandAtTheTopIntro;
-  // first navbar navigation after landing on `/` uses SwordSlashTransition,
-  // and subsequent route navigations continue using Kyōka Suigetsu shatter.
+  // route navigations use Kyōka Suigetsu shatter.
 
-  // Trigger shatter/split as soon as the new pathname mounts
+  // Trigger shatter as soon as the new pathname mounts
   useEffect(() => {
     if (phaseRef.current === "fracturing" && targetPathRef.current) {
       const normalizedTarget = targetPathRef.current.split("?")[0].split("#")[0];
@@ -205,7 +152,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     <TransitionContext.Provider
       value={{
         phase,
-        effect,
+        effect: "kyoka",
         isTransitioning: phase !== "idle",
         navigateTo,
       }}
