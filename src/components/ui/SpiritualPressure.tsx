@@ -93,30 +93,13 @@ export default function SpiritualPressure({ active }: SpiritualPressureProps) {
 
   return (
     <>
-      {/* 1. Split-Second Bleach Negative-Ink Impact Frame (fires immediately on reveal) */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: [0, 1, 1, 0] }}
-        transition={{
-          duration: 0.22,
-          times: [0, 0.18, 0.55, 1],
-          ease: "linear",
-        }}
-        style={{
-          backdropFilter: "invert(1) contrast(1.45) grayscale(0.85)",
-          WebkitBackdropFilter: "invert(1) contrast(1.45) grayscale(0.85)",
-        }}
-        className="pointer-events-none fixed inset-0 z-[9996]"
-      />
-
-      {/* 2. 3-Second Rising Spiritual Pressure Field */}
+      {/* 3-Second Rising Spiritual Pressure Field (smooth fade-in, no harsh invert flicker) */}
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 0 }}
         animate={{ opacity: isFading ? 0 : 1 }}
         transition={{
-          duration: isFading ? FADE_OUT_MS / 1000 : 0.24,
+          duration: isFading ? FADE_OUT_MS / 1000 : 0.45,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
