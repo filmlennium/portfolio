@@ -1,10 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
-const SLASH_EASE = [0.16, 1, 0.3, 1] as const;
 
 // Unified fine-stepped jagged pixel-ink silhouette along the bottom (1440x900),
 // traced from the 0:06 frame: towering jagged left mass, low open center-left trough,
@@ -180,216 +176,204 @@ export default function StandAtTheTopIntro({
   const isRevealing = phase === "revealing";
 
   return (
-    <AnimatePresence>
-      <div
-        role="presentation"
-        onClick={beginReveal}
-        className={`fixed inset-0 z-[9997] overflow-hidden select-none ${
-          isRevealing ? "pointer-events-none" : "pointer-events-auto"
-        }`}
-      >
-        {/* 1–5. Active-phase visual layers: hidden cleanly once the solid black lock dissolves onto home */}
-        {!isRevealing && (
-          <>
-            {/* 1. Deep Royal-Violet Atmospheric Void Backdrop */}
-            <div
-              aria-hidden="true"
-              style={{
-                background:
-                  "radial-gradient(ellipse 72% 58% at 60% 48%, #3B0764 0%, #17062E 46%, #05020A 100%)",
-              }}
-              className="absolute inset-0 z-0"
-            />
-
-            {/* 2. Tapered Blazing Diagonal Energy Beam (0:06 signature sword-beam) */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 1440 900"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-            >
-              <defs>
-                <filter id="beam-soft-glow" x="-15%" y="-15%" width="130%" height="130%">
-                  <feGaussianBlur stdDeviation="16" />
-                </filter>
-                <linearGradient id="beam-violet-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#5B21B6" stopOpacity="0.65" />
-                  <stop offset="40%" stopColor="#9333EA" stopOpacity="0.92" />
-                  <stop offset="80%" stopColor="#C084FC" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#F5D0FE" stopOpacity="0.98" />
-                </linearGradient>
-                <linearGradient id="beam-core-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#E9D5FF" />
-                  <stop offset="40%" stopColor="#FFFFFF" />
-                  <stop offset="100%" stopColor="#FFFFFF" />
-                </linearGradient>
-                <clipPath id="beam-sweep-clip">
-                  <motion.rect
-                    x="0"
-                    y="0"
-                    height="900"
-                    initial={{ width: 0 }}
-                    animate={{ width: 1440 }}
-                    transition={{ duration: 0.32, delay: 0.04, ease: SLASH_EASE }}
-                  />
-                </clipPath>
-              </defs>
-
-              <g clipPath="url(#beam-sweep-clip)">
-                {/* Wide soft royal-violet curved outer glow */}
-                <path
-                  d="M -60 870 Q 725 650 1500 -60 L 1500 250 Q 840 830 -60 956 Z"
-                  fill="#7C3AED"
-                  fillOpacity="0.62"
-                  filter="url(#beam-soft-glow)"
-                />
-                {/* Mid electric-violet curved tapered ribbon */}
-                <path
-                  d="M -60 894 Q 750 696 1500 4 L 1500 186 Q 815 786 -60 932 Z"
-                  fill="url(#beam-violet-grad)"
-                  fillOpacity="0.88"
-                  filter="url(#beam-soft-glow)"
-                />
-                {/* Blazing white curved tapered sword-beam core */}
-                <path
-                  d="M -60 906 Q 765 724 1500 50 L 1500 138 Q 795 756 -60 918 Z"
-                  fill="url(#beam-core-grad)"
-                />
-              </g>
-            </svg>
-
-            {/* 4. TOP Unified Jagged Obsidian Ink Silhouette (matches bottom silhouette, converges downward) */}
-            <motion.svg
-              aria-hidden="true"
-              viewBox="0 0 1440 900"
-              preserveAspectRatio="none"
-              initial={{ y: "-72%" }}
-              animate={{ y: ["-72%", "0%", "0%", "52%"] }}
-              transition={{
-                duration: 1.18,
-                delay: 0.38,
-                times: [0, 0.34, 0.62, 1],
-                ease: [EDITORIAL_EASE, "linear", [0.68, 0, 0.32, 1]],
-              }}
-              className="pointer-events-none absolute inset-0 z-30 h-full w-full overflow-visible will-change-transform"
-            >
-              <defs>
-                <filter
-                  id="ink-aura-top"
-                  x="-60"
-                  y="-1200"
-                  width="1560"
-                  height="2200"
-                  filterUnits="userSpaceOnUse"
-                >
-                  <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="blur" />
-                  <feFlood floodColor="#7C3AED" floodOpacity="0.9" result="color" />
-                  <feComposite in="color" in2="blur" operator="in" result="glow" />
-                  <feMerge>
-                    <feMergeNode in="glow" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-
-              <g filter="url(#ink-aura-top)" fill="#040208">
-                <path d={TOP_SILHOUETTE_PATH} />
-                {TOP_NEEDLES.map((n, i) => (
-                  <rect key={`tn-${i}`} x={n.x} y={n.y} width={n.w} height={n.h} />
-                ))}
-                {TOP_SPECKS.map((s, i) => (
-                  <rect key={`ts-${i}`} x={s.x} y={s.y} width={s.w} height={s.h} />
-                ))}
-              </g>
-            </motion.svg>
-
-            {/* 5. BOTTOM Unified Jagged Obsidian Ink Mass (converges upward to meet top jaw) */}
-            <motion.svg
-              aria-hidden="true"
-              viewBox="0 0 1440 900"
-              preserveAspectRatio="none"
-              initial={{ y: "70%" }}
-              animate={{ y: ["70%", "0%", "0%", "-52%"] }}
-              transition={{
-                duration: 1.18,
-                delay: 0.36,
-                times: [0, 0.34, 0.62, 1],
-                ease: [EDITORIAL_EASE, "linear", [0.68, 0, 0.32, 1]],
-              }}
-              className="pointer-events-none absolute inset-0 z-30 h-full w-full overflow-visible will-change-transform"
-            >
-              <defs>
-                <filter
-                  id="ink-aura-bot"
-                  x="-60"
-                  y="0"
-                  width="1560"
-                  height="2100"
-                  filterUnits="userSpaceOnUse"
-                >
-                  <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="blur" />
-                  <feFlood floodColor="#7C3AED" floodOpacity="0.92" result="color" />
-                  <feComposite in="color" in2="blur" operator="in" result="glow" />
-                  <feMerge>
-                    <feMergeNode in="glow" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-
-              <g filter="url(#ink-aura-bot)" fill="#040208">
-                <path d={BOTTOM_SILHOUETTE_PATH} />
-                {BOTTOM_NEEDLES.map((n, i) => (
-                  <rect key={`bn-${i}`} x={n.x} y={n.y} width={n.w} height={n.h} />
-                ))}
-                {INK_SPECKS.map((s, i) => (
-                  <rect key={`sp-${i}`} x={s.x} y={s.y} width={s.w} height={s.h} />
-                ))}
-              </g>
-            </motion.svg>
-          </>
-        )}
-
-        {/* 6. Climax Pitch-Black Lock — locks solid black as jaws meet, then dissolves smoothly onto home */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: isRevealing ? 0 : 1 }}
-          transition={
-            isRevealing
-              ? { duration: 0.62, ease: EDITORIAL_EASE }
-              : { duration: 0.22, delay: 1.34, ease: EDITORIAL_EASE }
-          }
-          className="pointer-events-none absolute inset-0 z-[35] bg-[#040208] will-change-[opacity]"
-        />
-
-        {/* 7. Center Quote Stamp — 私が天に立つ */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={
-            isRevealing ? { opacity: 0, y: -14 } : { opacity: 1, y: 0 }
-          }
-          transition={{
-            duration: isRevealing ? 0.36 : 0.36,
-            delay: isRevealing ? 0 : 0.18,
-            ease: EDITORIAL_EASE,
-          }}
-          className="pointer-events-none absolute inset-x-0 top-[44%] z-40 flex -translate-y-1/2 flex-col items-center justify-center px-6 text-center"
-        >
-          <p
-            className="font-jp text-2xl font-medium tracking-[0.42em] text-[#FAFAFA] sm:text-3xl md:text-4xl"
+    <div
+      role="presentation"
+      onClick={beginReveal}
+      className={`fixed inset-0 z-[9997] overflow-hidden select-none ${
+        isRevealing ? "intro-revealing pointer-events-none" : "pointer-events-auto"
+      }`}
+    >
+      {/* 1–5. Active-phase visual layers: hidden cleanly once the solid black lock dissolves onto home */}
+      {!isRevealing && (
+        <>
+          {/* 1. Deep Royal-Violet Atmospheric Void Backdrop */}
+          <div
+            aria-hidden="true"
             style={{
-              textShadow:
-                "0 0 24px rgba(124, 58, 237, 0.9), 0 0 8px rgba(245, 243, 255, 0.65)",
+              background:
+                "radial-gradient(ellipse 72% 58% at 60% 48%, #3B0764 0%, #17062E 46%, #05020A 100%)",
             }}
+            className="absolute inset-0 z-0"
+          />
+
+          {/* 2. Tapered Blazing Diagonal Energy Beam — 100% GPU-composited translate3d, zero feGaussianBlur */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            className="intro-beam pointer-events-none absolute inset-0 z-10 h-full w-full"
           >
-            私が天に立つ
-          </p>
-          <span className="mt-3 font-mono text-[10px] tracking-[0.35em] text-[#EDE9FE]/85 uppercase sm:text-xs">
-            I Will Stand at the Top
-          </span>
-        </motion.div>
+            <defs>
+              <linearGradient id="beam-violet-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#5B21B6" stopOpacity="0.65" />
+                <stop offset="40%" stopColor="#9333EA" stopOpacity="0.92" />
+                <stop offset="80%" stopColor="#C084FC" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#F5D0FE" stopOpacity="0.98" />
+              </linearGradient>
+              <linearGradient id="beam-core-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#E9D5FF" />
+                <stop offset="40%" stopColor="#FFFFFF" />
+                <stop offset="100%" stopColor="#FFFFFF" />
+              </linearGradient>
+            </defs>
+
+            {/* Wide soft translucent outer violet halo (replaces feGaussianBlur at 0 blur cost) */}
+            <path
+              d="M -60 852 Q 715 628 1500 -92 L 1500 286 Q 852 852 -60 974 Z"
+              fill="#6D28D9"
+              fillOpacity="0.24"
+            />
+            {/* Soft royal-violet curved outer glow */}
+            <path
+              d="M -60 870 Q 725 650 1500 -60 L 1500 250 Q 840 830 -60 956 Z"
+              fill="#7C3AED"
+              fillOpacity="0.48"
+            />
+            {/* Mid electric-violet curved tapered ribbon */}
+            <path
+              d="M -60 894 Q 750 696 1500 4 L 1500 186 Q 815 786 -60 932 Z"
+              fill="url(#beam-violet-grad)"
+              fillOpacity="0.88"
+            />
+            {/* Blazing white curved tapered sword-beam core */}
+            <path
+              d="M -60 906 Q 765 724 1500 50 L 1500 138 Q 795 756 -60 918 Z"
+              fill="url(#beam-core-grad)"
+            />
+          </svg>
+
+          {/* 4. TOP Unified Jagged Obsidian Ink Silhouette — GPU-composited translate3d, layered vector aura */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            className="intro-jaw-top pointer-events-none absolute inset-0 z-30 h-full w-full overflow-visible"
+          >
+            {/* Outer soft violet reiatsu rim (zero offscreen blur pass) */}
+            <path
+              d={TOP_SILHOUETTE_PATH}
+              fill="none"
+              stroke="#7C3AED"
+              strokeOpacity="0.34"
+              strokeWidth="26"
+              strokeLinejoin="miter"
+            />
+            <path
+              d={TOP_SILHOUETTE_PATH}
+              fill="none"
+              stroke="#A855F7"
+              strokeOpacity="0.72"
+              strokeWidth="8"
+              strokeLinejoin="miter"
+            />
+            <g fill="#040208">
+              <path d={TOP_SILHOUETTE_PATH} />
+              {TOP_NEEDLES.map((n, i) => (
+                <rect
+                  key={`tn-${i}`}
+                  x={n.x}
+                  y={n.y}
+                  width={n.w}
+                  height={n.h}
+                  stroke="#7C3AED"
+                  strokeOpacity="0.5"
+                  strokeWidth="1.5"
+                  paintOrder="stroke"
+                />
+              ))}
+              {TOP_SPECKS.map((s, i) => (
+                <rect
+                  key={`ts-${i}`}
+                  x={s.x}
+                  y={s.y}
+                  width={s.w}
+                  height={s.h}
+                  stroke="#7C3AED"
+                  strokeOpacity="0.5"
+                  strokeWidth="1.5"
+                  paintOrder="stroke"
+                />
+              ))}
+            </g>
+          </svg>
+
+          {/* 5. BOTTOM Unified Jagged Obsidian Ink Mass — GPU-composited translate3d, layered vector aura */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            className="intro-jaw-bottom pointer-events-none absolute inset-0 z-30 h-full w-full overflow-visible"
+          >
+            <path
+              d={BOTTOM_SILHOUETTE_PATH}
+              fill="none"
+              stroke="#7C3AED"
+              strokeOpacity="0.34"
+              strokeWidth="26"
+              strokeLinejoin="miter"
+            />
+            <path
+              d={BOTTOM_SILHOUETTE_PATH}
+              fill="none"
+              stroke="#A855F7"
+              strokeOpacity="0.72"
+              strokeWidth="8"
+              strokeLinejoin="miter"
+            />
+            <g fill="#040208">
+              <path d={BOTTOM_SILHOUETTE_PATH} />
+              {BOTTOM_NEEDLES.map((n, i) => (
+                <rect
+                  key={`bn-${i}`}
+                  x={n.x}
+                  y={n.y}
+                  width={n.w}
+                  height={n.h}
+                  stroke="#7C3AED"
+                  strokeOpacity="0.5"
+                  strokeWidth="1.5"
+                  paintOrder="stroke"
+                />
+              ))}
+              {INK_SPECKS.map((s, i) => (
+                <rect
+                  key={`sp-${i}`}
+                  x={s.x}
+                  y={s.y}
+                  width={s.w}
+                  height={s.h}
+                  stroke="#7C3AED"
+                  strokeOpacity="0.5"
+                  strokeWidth="1.5"
+                  paintOrder="stroke"
+                />
+              ))}
+            </g>
+          </svg>
+        </>
+      )}
+
+      {/* 6. Climax Pitch-Black Lock — locks solid black as jaws meet, then dissolves smoothly onto home */}
+      <div
+        aria-hidden="true"
+        className="intro-lock pointer-events-none absolute inset-0 z-[35] bg-[#040208]"
+      />
+
+      {/* 7. Center Quote Stamp — 私が天に立つ */}
+      <div className="intro-quote pointer-events-none absolute inset-x-0 top-[44%] z-40 flex flex-col items-center justify-center px-6 text-center">
+        <p
+          className="font-jp text-2xl font-medium tracking-[0.42em] text-[#FAFAFA] sm:text-3xl md:text-4xl"
+          style={{
+            textShadow:
+              "0 0 24px rgba(124, 58, 237, 0.9), 0 0 8px rgba(245, 243, 255, 0.65)",
+          }}
+        >
+          私が天に立つ
+        </p>
+        <span className="mt-3 font-mono text-[10px] tracking-[0.35em] text-[#EDE9FE]/85 uppercase sm:text-xs">
+          I Will Stand at the Top
+        </span>
       </div>
-    </AnimatePresence>
+    </div>
   );
 }

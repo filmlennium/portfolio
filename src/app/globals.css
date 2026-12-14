@@ -189,11 +189,11 @@ html.kurohitsugi-cursor-active [contenteditable="true"] {
 @keyframes reiatsu-flame-breathe {
   0%,
   100% {
-    transform: scaleY(0.9) translateY(5%);
+    transform: translate3d(0, 5%, 0) scaleY(0.9);
     opacity: 0.65;
   }
   50% {
-    transform: scaleY(1.16) translateY(-3%);
+    transform: translate3d(0, -3%, 0) scaleY(1.16);
     opacity: 1;
   }
 }
@@ -556,6 +556,134 @@ html.kurohitsugi-cursor-active [contenteditable="true"] {
     var(--del, 0s) forwards;
 }
 
+/* "I Will Stand at the Top" Landing Intro — 100% GPU-composited CSS keyframes */
+@keyframes intro-beam-sweep {
+  0% {
+    transform: translate3d(-100%, 42%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-jaw-top {
+  0% {
+    transform: translate3d(0, -72%, 0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  34% {
+    transform: translate3d(0, 0%, 0);
+    animation-timing-function: linear;
+  }
+  62% {
+    transform: translate3d(0, 0%, 0);
+    animation-timing-function: cubic-bezier(0.68, 0, 0.32, 1);
+  }
+  100% {
+    transform: translate3d(0, 52%, 0);
+  }
+}
+
+@keyframes intro-jaw-bottom {
+  0% {
+    transform: translate3d(0, 70%, 0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  34% {
+    transform: translate3d(0, 0%, 0);
+    animation-timing-function: linear;
+  }
+  62% {
+    transform: translate3d(0, 0%, 0);
+    animation-timing-function: cubic-bezier(0.68, 0, 0.32, 1);
+  }
+  100% {
+    transform: translate3d(0, -52%, 0);
+  }
+}
+
+@keyframes intro-lock-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-lock-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-quote-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, calc(-50% + 10px), 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes intro-quote-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, calc(-50% - 14px), 0);
+  }
+}
+
+.intro-beam {
+  transform: translate3d(-100%, 42%, 0);
+  will-change: transform;
+  contain: layout style;
+  animation: intro-beam-sweep 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+}
+
+.intro-jaw-top {
+  transform: translate3d(0, -72%, 0);
+  will-change: transform;
+  contain: layout style;
+  animation: intro-jaw-top 1.18s 0.38s forwards;
+}
+
+.intro-jaw-bottom {
+  transform: translate3d(0, 70%, 0);
+  will-change: transform;
+  contain: layout style;
+  animation: intro-jaw-bottom 1.18s 0.36s forwards;
+}
+
+.intro-lock {
+  opacity: 0;
+  will-change: opacity;
+  animation: intro-lock-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) 1.34s forwards;
+}
+
+.intro-revealing .intro-lock {
+  animation: intro-lock-out 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-quote {
+  opacity: 0;
+  transform: translate3d(0, calc(-50% + 10px), 0);
+  will-change: transform, opacity;
+  animation: intro-quote-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.intro-revealing .intro-quote {
+  animation: intro-quote-out 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -566,6 +694,11 @@ html.kurohitsugi-cursor-active [contenteditable="true"] {
   .reiatsu-spark,
   .reiatsu-flame,
   .nav-reiatsu-lance,
+  .intro-beam,
+  .intro-jaw-top,
+  .intro-jaw-bottom,
+  .intro-lock,
+  .intro-quote,
   .kyoka-veil,
   .kyoka-crack-path,
   .kyoka-hotspot,

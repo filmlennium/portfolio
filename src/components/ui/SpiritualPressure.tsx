@@ -113,18 +113,19 @@ export default function SpiritualPressure({ active }: SpiritualPressureProps) {
           }}
         />
 
-        {/* Rising Violet Flame Plumes along the Flanks */}
+        {/* Rising Violet Flame Plumes along the Flanks (soft radial gradients — zero blur filter cost) */}
         {FLAME_COLUMNS.map((col, idx) => (
           <div
             key={`flame-${idx}`}
-            className="reiatsu-flame absolute bottom-0 will-change-transform"
+            className={`reiatsu-flame absolute bottom-0 will-change-transform ${
+              idx === 2 || idx === 3 ? "hidden sm:block" : ""
+            }`}
             style={
               {
                 left: col.left,
                 width: col.width,
                 height: col.height,
-                background: `linear-gradient(0deg, rgba(91, 33, 182, ${col.opacity}) 0%, rgba(147, 51, 234, ${col.opacity * 0.65}) 45%, rgba(168, 85, 247, 0) 100%)`,
-                filter: "blur(20px)",
+                background: `radial-gradient(ellipse 68% 82% at 50% 100%, rgba(91, 33, 182, ${col.opacity}) 0%, rgba(147, 51, 234, ${(col.opacity * 0.62).toFixed(3)}) 42%, rgba(168, 85, 247, 0) 76%)`,
                 "--flame-dur": col.dur,
                 "--flame-delay": col.delay,
               } as React.CSSProperties
@@ -136,7 +137,9 @@ export default function SpiritualPressure({ active }: SpiritualPressureProps) {
         {REIATSU_LANCES.map((lance, idx) => (
           <span
             key={`lance-${idx}`}
-            className="reiatsu-lance absolute top-0 will-change-transform"
+            className={`reiatsu-lance absolute top-0 will-change-transform ${
+              idx % 2 === 1 ? "hidden sm:block" : ""
+            }`}
             style={
               {
                 left: lance.left,
@@ -146,9 +149,6 @@ export default function SpiritualPressure({ active }: SpiritualPressureProps) {
                 background: lance.bright
                   ? "linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 28%, #C084FC 62%, #5B21B6 88%, rgba(91,33,182,0) 100%)"
                   : "linear-gradient(180deg, rgba(168,85,247,0) 0%, #A855F7 35%, #5B21B6 78%, rgba(91,33,182,0) 100%)",
-                boxShadow: lance.bright
-                  ? "0 0 14px rgba(168, 85, 247, 0.85), 0 0 6px rgba(255, 255, 255, 0.75)"
-                  : "0 0 8px rgba(91, 33, 182, 0.55)",
                 "--lance-dur": lance.dur,
                 "--lance-delay": lance.delay,
                 "--lance-opacity": lance.opacity,
@@ -161,7 +161,9 @@ export default function SpiritualPressure({ active }: SpiritualPressureProps) {
         {REIATSU_SPARKS.map((spark, idx) => (
           <span
             key={`spark-${idx}`}
-            className="reiatsu-spark absolute rounded-full will-change-transform"
+            className={`reiatsu-spark absolute rounded-full will-change-transform ${
+              idx % 2 === 1 ? "hidden sm:block" : ""
+            }`}
             style={
               {
                 left: spark.left,
@@ -169,9 +171,6 @@ export default function SpiritualPressure({ active }: SpiritualPressureProps) {
                 width: spark.size,
                 height: spark.size,
                 backgroundColor: spark.gold ? "#FDE68A" : "#C4B5FD",
-                boxShadow: spark.gold
-                  ? "0 0 8px rgba(251, 191, 36, 0.8), 0 0 3px #FFFFFF"
-                  : "0 0 8px rgba(139, 92, 246, 0.9), 0 0 3px #FFFFFF",
                 "--spark-dur": spark.dur,
                 "--spark-delay": spark.delay,
                 "--spark-dx": spark.dx,
